@@ -145,14 +145,22 @@ h1{margin:6px 0 0;font-size:34px;font-weight:600;line-height:1.1}
 .back{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 12px);left:16px}
 .sheet{flex:1;margin-top:-24px;position:relative;z-index:1;background:var(--bg);border-top:1px solid var(--line);
   border-radius:24px 24px 0 0;padding:24px 20px calc(env(safe-area-inset-bottom) + 100px);display:flex;flex-direction:column;gap:18px}
-.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.head{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.head .god-tag{margin:0}
 .route-name{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
-.big{font-family:var(--cond);font-size:52px;font-weight:600;line-height:1;margin:6px 0}
-.sub{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+/* Vad rutten bygger på, först i arket */
+.legal{display:flex;align-items:flex-start;gap:10px;margin-top:-8px}
+.legal .ic{flex-shrink:0;width:24px;height:24px;color:var(--safe)}
+.legal.moped .ic{color:var(--text2)}
+.legal.god .ic{color:var(--warn)}
+.legal b{display:block;font-size:16px;font-weight:700}
+.legal div span{display:block;font-size:13px;line-height:1.35;color:var(--muted);margin-top:2px}
+.r-time{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+.big{font-family:var(--cond);font-size:56px;font-weight:600;line-height:1;margin:0}
+.sub{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-top:4px}
+.stats{display:flex;gap:22px;padding-bottom:4px}
 .stat span{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.stat b{display:block;font-family:var(--cond);font-size:26px;font-weight:600;margin-top:4px}
+.stat b{display:block;font-family:var(--cond);font-size:26px;font-weight:600;line-height:1.1;margin-top:2px}
 .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start;color:var(--warn);font-size:14px;line-height:1.4}
 .warn svg{flex-shrink:0;margin-top:1px}
 /* Huvudknappen (Beräkna rutt, Starta navigering) ligger alltid kvar längst ner */
@@ -320,11 +328,14 @@ h1,.big,.eta,.man-dist{font-family:var(--display)}
 h1{font-family:inherit}
 [hidden]{display:none!important}
 /* ---------- Väder ---------- */
-.wx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.wx .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.wx .hd b{font-size:15px;font-weight:600}
-.wx .hd span{font-size:12px;color:var(--faint)}
-.wx-line{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.wx{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.wx summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;min-height:48px}
+.wx summary::-webkit-details-marker{display:none}
+.wx .chev{color:var(--muted);flex-shrink:0;transition:transform .2s}
+.wx[open] .chev{transform:rotate(180deg)}
+.wx-sum{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:14px;color:var(--text2)}
+.wx-src{font-size:11px;color:var(--faint);text-align:right;padding:8px 14px 10px}
+.wx-line{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 12px 2px}
 .wx-line::-webkit-scrollbar{display:none}
 .wx-pt{flex:1 0 58px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--chipbg);border-radius:10px;padding:8px 4px}
 .wx-pt .tm{font-size:12px;color:var(--muted)}
@@ -332,11 +343,10 @@ h1{font-family:inherit}
 .wx-pt .tp{font-size:15px;font-weight:600}
 .wx-pt .pr{font-size:11px;color:#7fb6ff;min-height:13px}
 .wx-pt.hl{box-shadow:inset 0 0 0 1px var(--mid)}
-.wx-warns{display:flex;flex-wrap:wrap;gap:6px}
-.wx-w{font-size:13px;border-radius:999px;padding:5px 10px;background:color-mix(in srgb,var(--mid) 18%,transparent);color:var(--text);border:1px solid color-mix(in srgb,var(--mid) 45%,transparent)}
+.wx-warns{display:inline-flex;flex-wrap:wrap;gap:6px}
+.wx-w{font-size:13px;border-radius:999px;padding:3px 10px;background:color-mix(in srgb,var(--mid) 18%,transparent);color:var(--text);border:1px solid color-mix(in srgb,var(--mid) 45%,transparent)}
 .wx-w.high{background:color-mix(in srgb,var(--high) 18%,transparent);border-color:color-mix(in srgb,var(--high) 50%,transparent)}
 .wx-ok{font-size:13px;color:var(--muted)}
-.stat small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 .nwx{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;margin-left:auto;margin-right:10px}
 .nwx .ic{font-size:24px;line-height:1}
 .nwx .tp{font-size:14px;font-weight:600;margin-top:2px}
@@ -363,7 +373,7 @@ h1{font-family:inherit}
 :root{--safe:#3ecf8e;--mid:#ffc940;--high:#ff5a4f}
 .opts{display:flex;gap:8px}
 .opt{flex:1;min-width:0;text-align:left;border:1px solid var(--line2);background:var(--card);border-radius:12px;padding:10px 12px;color:var(--text)}
-.opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
 .opt[disabled]{opacity:.5;cursor:default}
 .opt .o1{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 .opt .o2{display:block;font-family:var(--display);font-size:22px;font-weight:600;margin-top:2px}
@@ -510,16 +520,23 @@ h1{font-family:inherit}
   </div>
   <div class="sheet">
     <div class="head">
+      <div class="route-name" id="rName"></div>
+      <span class="god-tag" id="rGod" hidden data-i18n="godTag">God mode</span>
+    </div>
+    <!-- Vad rutten bygger på: kontrollerad bilväg, mopedprofilen, cykelprofilen eller God mode. Säger bara "kontrollerad" när kontrollen gjordes. -->
+    <div class="legal" id="rLegal">
+      <span class="ic" id="rLegalIc" aria-hidden="true"></span>
+      <div><b id="rLegalT"></b><span id="rLegalS"></span></div>
+    </div>
+    <div class="r-time">
       <div>
-        <div class="route-name" id="rName"></div>
-        <span class="god-tag" id="rGod" hidden data-i18n="godTag">God mode</span>
         <div class="big" id="rTime">–</div>
         <div class="sub" id="rSub">vid 30 km/h</div>
       </div>
-    </div>
-    <div class="stats">
-      <div class="stat"><span data-i18n="dist">Sträcka</span><b id="rDist">–</b></div>
-      <div class="stat"><span data-i18n="arrival">Ankomst</span><b id="rCar">–</b><small id="rArrWx"></small></div>
+      <div class="stats">
+        <div class="stat"><span data-i18n="arrival">Ankomst</span><b id="rCar">–</b></div>
+        <div class="stat"><span data-i18n="dist">Sträcka</span><b id="rDist">–</b></div>
+      </div>
     </div>
     <!-- Träff i God mode: den inbjudna väljer själv om resan räknas som vanlig bil eller med det egna fordonet -->
     <label class="toggle car-toggle" id="rCarBox" hidden>
@@ -533,16 +550,20 @@ h1{font-family:inherit}
       <div class="bar" id="rBar" aria-hidden="true"></div>
       <div class="legend" id="rLegend"></div>
     </div>
-    <div class="wx" id="rWx" hidden>
-      <div class="hd"><b data-i18n="wxHd">Väder längs vägen</b><span>Open-Meteo</span></div>
+    <!-- Vädret på en rad: nu och framme, och varningarna. Tryck för tiderna längs vägen. -->
+    <details class="wx" id="rWx" hidden>
+      <summary>
+        <span class="wx-sum"><span class="sr" data-i18n="wxHd">Väder längs vägen</span><span id="rWxSum"></span><span class="wx-warns" id="rWxWarn"></span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </summary>
       <div class="wx-line" id="rWxLine"></div>
-      <div class="wx-warns" id="rWxWarn"></div>
-    </div>
+      <div class="wx-src">Open-Meteo</div>
+    </details>
     <details class="why" id="rWhy" hidden>
       <summary><span data-i18n="whyHd">Varför den här rutten?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
       <div class="why-tx" id="rWhyTx"></div>
     </details>
-    <div class="warn" id="rWarn">
+    <div class="warn" id="rWarn" hidden>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v4M12 17.5v.5"></path></svg>
       <div id="rWarnText"></div>
     </div>
@@ -714,7 +735,7 @@ h1{font-family:inherit}
       <button class="cta ghost" value="cancel" type="submit" data-i18n="cancel">Avbryt</button>
       <button class="cta" id="saveKey" value="save" type="submit" data-i18n="save">Spara</button>
     </div>
-    <p style="margin:14px 0 0;font-size:12px;color:var(--faint);text-align:center"><a href="integritet.html" target="_blank" rel="noopener" style="color:inherit" data-i18n="privacy">Så hanteras dina uppgifter</a><br>Slowlane · version 49</p>
+    <p style="margin:14px 0 0;font-size:12px;color:var(--faint);text-align:center"><a href="integritet.html" target="_blank" rel="noopener" style="color:inherit" data-i18n="privacy">Så hanteras dina uppgifter</a><br>Slowlane · version 50</p>
   </form>
 </dialog>
 
@@ -859,7 +880,12 @@ h1{font-family:inherit}
       welGisFail:'Inloggningen gick inte att visa. Kontrollera att du är uppkopplad.',
       welMe:'Vad ska andra se?', welLater:'Allt går att ändra i inställningarna.', welGo:'Kom igång', welNickNeed:'Välj ett smeknamn på 3–16 tecken.',
       welMax:'max {v} km/h', welBike:'cykelbana', endAsk:'Avsluta navigeringen?',
-      toPh:'Sök adress eller plats', fromLbl:'Startar från', change:'Ändra', changeFrom:'Ändra var du startar', meetNow:'nu'
+      toPh:'Sök adress eller plats', fromLbl:'Startar från', change:'Ändra', changeFrom:'Ändra var du startar', meetNow:'nu',
+      legalOk:'Laglig väg för {v}', legalOkSub:'Kontrollerad mot motorväg och motortrafikled i OpenStreetMap · följ alltid skyltarna',
+      legalOkSubMoped:'Kontrollerad mot motorväg, motortrafikled och mopedförbud i OpenStreetMap · följ alltid skyltarna',
+      legalMoped:'Mopedprofil · undviker större vägar', legalMopedSub:'Följ alltid skyltarna, kartdata kan vara ofullständig.',
+      legalBike:'Cykelprofil · cykelbanor där moped klass II får köra', legalBikeSub:'Skylten ”ej moped” gäller alltid, och kartdata kan vara ofullständig.',
+      km80:'{d} på 80-väg', no80:'ingen 80-väg', wxSum:'{a} nu, {b} framme'
     },
     en: {
       planAria:'Plan trip', where:'Where to?', settings:'Settings', speedAria:'Change max speed in settings', kmhMax:'km/h max',
@@ -935,7 +961,12 @@ h1{font-family:inherit}
       welGisFail:'Couldn’t show the sign-in. Check that you’re online.',
       welMe:'What should others see?', welLater:'You can change all of this in settings.', welGo:'Get started', welNickNeed:'Choose a nickname of 3–16 characters.',
       welMax:'max {v} km/h', welBike:'cycle paths', endAsk:'End navigation?',
-      toPh:'Search address or place', fromLbl:'Starting from', change:'Change', changeFrom:'Change where you start', meetNow:'now'
+      toPh:'Search address or place', fromLbl:'Starting from', change:'Change', changeFrom:'Change where you start', meetNow:'now',
+      legalOk:'Legal route for {v}', legalOkSub:'Checked against motorways and expressways in OpenStreetMap · always follow the signs',
+      legalOkSubMoped:'Checked against motorways, expressways and moped bans in OpenStreetMap · always follow the signs',
+      legalMoped:'Moped profile · avoids major roads', legalMopedSub:'Always follow the road signs, map data can be incomplete.',
+      legalBike:'Bicycle profile · cycle paths where class II mopeds are allowed', legalBikeSub:'A “no mopeds” sign always applies, and map data can be incomplete.',
+      km80:'{d} on 80 roads', no80:'no 80 roads', wxSum:'{a} now, {b} on arrival'
     }
   };
   let lang = store.get('lang', (navigator.language || 'sv').toLowerCase().startsWith('sv') ? 'sv' : 'en');
@@ -1735,20 +1766,19 @@ h1{font-family:inherit}
     const box = $('rOpts'); box.innerHTML = ''; box.hidden = !!r.god;
     if (r.god) return;
     const same = r.fastest === r.safest;
-    const mk = (c, title, extra, safe) => {
+    // Båda jämförs på samma sätt: sträckan på 80-väg och snabbare. Saknas analysen visas hela sträckan.
+    const extra = c => !c.an.ok ? fmtDist(c.trip.summary.length * 1000) : c.an.high < 0.05 ? T('no80') : T('km80', { d: fmtDist(c.an.high * 1000) });
+    const mk = (c, title, safe) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
       b.setAttribute('aria-pressed', String(c === r.chosen && !(same && safe)));
       b.innerHTML = '<span class="o1"></span><span class="o2"></span><span class="o3"></span>';
-      b.querySelector('.o1').textContent = title; b.querySelector('.o2').textContent = fmtTime(tripTime(c.trip)); b.querySelector('.o3').textContent = extra;
+      b.querySelector('.o1').textContent = title; b.querySelector('.o2').textContent = fmtTime(tripTime(c.trip));
+      b.querySelector('.o3').textContent = same && safe ? T('optSame') : extra(c);
       if (same && safe) b.disabled = true;
       else b.onclick = () => { store.set('safeMode', safe); selectRoute(c); };   // valet gäller nästa rutt också
       return b;
     };
-    const dHigh = Math.max(0, r.fastest.an.high - r.safest.an.high);
-    box.append(
-      mk(r.fastest, T('optFast'), fmtDist(r.fastest.trip.summary.length * 1000), false),
-      mk(r.safest, T('optSafe'), same ? T('optSame') : dHigh > 0.05 ? T('lessHigh', { d: fmtDist(dHigh * 1000) }) : fmtDist(r.safest.trip.summary.length * 1000), true)
-    );
+    box.append(mk(r.safest, T('optSafe'), true), mk(r.fastest, T('optFast'), false));
   }
   // Med bil på/av för en träff i God mode: samma resa räknas om, som bil eller med det egna fordonet.
   // Valet sparas på målet, så att det gäller om man räknar om resan senare.
@@ -1805,11 +1835,31 @@ h1{font-family:inherit}
     $('rTime').textContent = fmtTime(time);
     $('rDist').textContent = fmtDist((sum.length || 0) * 1000);
     $('rCar').textContent = new Date(Date.now() + time * 1000).toLocaleTimeString(LOC(), { hour: '2-digit', minute: '2-digit' });
+    renderLegal(r);
+    // Rutan med varning bara för det som raden ovanför inte säger: färjor och för lång för analys
     const nf = ferries(t);
-    let w = r.god ? T('godWarn') : useBikePaths() ? T('warnBike') : T('warn');
-    if (nf) w = T('ferryWarn', { n: nf }) + ' ' + w;
-    if (!r.god && r.chosen && !r.chosen.an.ok && (sum.length || 0) > CHUNK_M * MAX_CHUNKS / 1000) w = T('tooLong') + ' ' + w;
-    $('rWarnText').textContent = w;
+    const extra = [nf ? T('ferryWarn', { n: nf }) : '',
+      !r.god && r.chosen && !r.chosen.an.ok && (sum.length || 0) > CHUNK_M * MAX_CHUNKS / 1000 ? T('tooLong') : ''].filter(Boolean).join(' ');
+    $('rWarn').hidden = !extra; $('rWarnText').textContent = extra;
+  }
+  // Vad rutten bygger på. "Kontrollerad" står bara när bilvägen faktiskt kontrollerades mot OpenStreetMap
+  // (bara sådana resor har profilen auto). Annars är det mopedprofilen, cykelprofilen eller God mode.
+  const LEGAL_ICO = {
+    ok: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>',
+    moped: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>',
+    god: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"></path><path d="M12 10v4M12 17.5v.5"></path></svg>'
+  };
+  // "EPA/A-traktor" står kvar, "Moped klass I" blir "moped klass I" mitt i meningen
+  const vehInText = () => { const n = TH().name(); return /^[A-ZÅÄÖ]{2}/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); };
+  function renderLegal(r) {
+    const d = r.diag || {}, checked = r.chosen && r.chosen.trip.__profile === 'auto';
+    const [kind, t, s] = r.god ? ['god', T('godRes'), T('godWarn')]
+      : checked ? ['ok', T('legalOk', { v: vehInText() }), T(d.moped ? 'legalOkSubMoped' : 'legalOkSub')]
+      : useBikePaths() ? ['moped', T('legalBike'), T('legalBikeSub')]
+      : ['moped', T('legalMoped'), T('legalMopedSub')];
+    $('rLegal').className = 'legal ' + kind; $('rLegal').dataset.kind = checked ? 'checked' : kind;
+    $('rLegalIc').innerHTML = LEGAL_ICO[kind];
+    $('rLegalT').textContent = t; $('rLegalS').textContent = s;
   }
 
   // ---------- Karta i resultatvyn (Stadia via MapLibre) ----------
@@ -1946,8 +1996,10 @@ h1{font-family:inherit}
   }
   const hhmm = ms => new Date(ms).toLocaleTimeString(LOC(), { hour: '2-digit', minute: '2-digit' });
   function renderWx(wx) {
-    if (!wx || !wx.length) { $('rWx').hidden = true; $('rArrWx').textContent = ''; return; }
+    if (!wx || !wx.length) { $('rWx').hidden = true; return; }
     $('rWx').hidden = false;
+    const s = wx[0], a = wx[wx.length - 1], deg = p => `${WX.icon(p.code, p.day)} ${Math.round(p.temp)}°`;
+    $('rWxSum').textContent = T('wxSum', { a: deg(s), b: deg(a) });
     const line = $('rWxLine'); line.innerHTML = '';
     wx.forEach((p, i) => {
       const d = document.createElement('div'); d.className = 'wx-pt' + (p.precip > 0.2 || p.temp <= 1 ? ' hl' : '');
@@ -1961,11 +2013,9 @@ h1{font-family:inherit}
     const warns = wxWarnings(wx), box = $('rWxWarn'); box.innerHTML = '';
     if (!warns.length) { const o = document.createElement('span'); o.className = 'wx-ok'; o.textContent = T('wxCalm'); box.appendChild(o); }
     warns.forEach(w => { const e = document.createElement('span'); e.className = 'wx-w' + (w.high ? ' high' : ''); e.textContent = w.t; box.appendChild(e); });
-    const a = wx[wx.length - 1];
-    $('rArrWx').textContent = `${Math.round(a.temp)}° ${WX.icon(a.code, a.day)}`;
   }
   async function loadRouteWeather(c) {
-    $('rWx').hidden = true; $('rArrWx').textContent = '';
+    $('rWx').hidden = true;
     try { c.wx = c.wx || await routeWeather(c.trip, c.path); if (lastRoute && lastRoute.chosen === c) renderWx(c.wx); } catch { /* väder är ett tillägg */ }
   }
 

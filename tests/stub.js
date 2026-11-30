@@ -70,5 +70,9 @@
     ];
     return { trip: { legs: [{ shape: enc(pts), maneuvers, summary: { length: km, time: s } }], summary: { length: km, time: s }, locations: [] } };
   };
-  window.__tripFor = body => { const [a, b] = body.locations; return window.__trip(window.__line([a.lat, a.lon], [b.lat, b.lon])); };
+  // Som Stadia: bilprofilen kör i 50 km/h, moped- och cykelprofilen högst i fordonets top_speed
+  window.__tripFor = body => {
+    const [a, b] = body.locations, o = Object.values(body.costing_options || {})[0] || {};
+    return window.__trip(window.__line([a.lat, a.lon], [b.lat, b.lon]), body.costing === 'auto' ? 50 : o.top_speed || 30);
+  };
 })();

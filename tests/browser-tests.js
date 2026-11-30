@@ -129,6 +129,35 @@
     await until(() => on('v-res'), 'resultatvyn');
   });
 
+  const legal = () => ({ kind: $('rLegal').dataset.kind, t: $('rLegalT').textContent, s: $('rLegalS').textContent });
+
+  test('Rutt: en kontrollerad bilväg ger raden Laglig väg, och Säkrast står först', async () => {
+    await boot(); await toResult();
+    const l = legal();
+    expect(l.kind === 'checked' && l.t === 'Laglig väg för EPA/A-traktor', 'raden är ' + JSON.stringify(l));
+    expect(l.s.startsWith('Kontrollerad mot motorväg och motortrafikled') && !l.s.includes('mopedförbud'), 'under raden står "' + l.s + '"');
+    expect($('rWarn').hidden, 'varningsrutan syns utan färja');
+    const opts = [...$('rOpts').querySelectorAll('.opt .o1')].map(o => o.textContent);
+    expect(opts.join(',') === 'Säkrast,Snabbast', 'alternativen är ' + opts.join(','));
+  });
+
+  test('Rutt: utan kontrollerad bilväg står Mopedprofil, aldrig Kontrollerad', async () => {
+    await boot(); fakeSearch();
+    w.__route = body => body.costing === 'auto' ? w.__json({ error: 'ingen väg' }, 400) : w.__json(w.__tripFor(body));
+    await chooseTo();
+    await until(() => on('v-res'), 'resultatvyn');
+    const l = legal();
+    expect(l.kind === 'moped' && l.t === 'Mopedprofil · undviker större vägar', 'raden är ' + JSON.stringify(l));
+    expect(!l.s.includes('Kontrollerad'), 'under raden står "' + l.s + '"');
+  });
+
+  test('Rutt: moped klass I kontrolleras också mot mopedförbud', async () => {
+    await boot({ theme: 'moped1', speed: 45 }); await toResult();
+    const l = legal();
+    expect(l.kind === 'checked' && l.t === 'Laglig väg för moped klass I', 'raden är ' + JSON.stringify(l));
+    expect(l.s.includes('mopedförbud'), 'under raden står "' + l.s + '"');
+  });
+
   test('Rutt: gränsen hos Stadia (429) ger en egen text', async () => {
     await boot(); fakeSearch();
     w.__route = () => w.__json({}, 429);
@@ -185,6 +214,19 @@
     expect(go, 'ingen Kör hit-knapp');
     go.click();
     await until(() => on('v-res'), 'resultatvyn');
+  });
+
+  test('Träff i God mode: raden säger vanlig bil och att hastighetsgränserna gäller', async () => {
+    const starts = new Date(Date.now() + 2 * 36e5).toISOString();
+    await boot({}, { meetup_list: [{ id: 'm2', title: 'Storträff', group_id: 'g1', group_name: 'Testgruppen', starts_at: starts, coming: 9, my_answer: true, god: true, lat: PLACE.lat, lng: PLACE.lng }],
+      group_list: [{ id: 'g1', name: 'Testgruppen', members: 4, owner: false }] });
+    const card = await until(() => $('meetCards').querySelector('.meet-card'), 'träffkortet');
+    expect(card.querySelector('.god-tag'), 'God mode syns inte på kortet');
+    card.querySelector('.mc-go').click();
+    await until(() => on('v-res'), 'resultatvyn');
+    const l = legal();
+    expect(l.kind === 'god' && l.t === 'God mode · vanlig bil' && l.s.includes('hastighetsgränserna'), 'raden är ' + JSON.stringify(l));
+    expect(!$('rGod').hidden && $('rOpts').hidden, 'God mode-märket eller alternativen stämmer inte');
   });
 
   async function run() {
