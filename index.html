@@ -65,6 +65,9 @@ h1{margin:6px 0 0;font-size:34px;font-weight:600;line-height:1.1}
 .sign{width:52px;height:52px;flex-shrink:0;box-sizing:border-box;border-radius:999px;background:#fff;border:6px solid #e3262b;padding:0;
   display:flex;align-items:center;justify-content:center;cursor:pointer}
 .sign b{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;line-height:1;color:#111}
+/* Hastighetsskylt i valfri storlek: --d är diametern, ringen och siffran följer med */
+.rs{--d:28px;width:var(--d);height:var(--d);flex-shrink:0;box-sizing:border-box;border-radius:999px;background:#fff;border:calc(var(--d) * .11) solid #e3262b;
+  display:inline-flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:calc(var(--d) * .48);font-weight:700;line-height:1;color:#111}
 .where{display:flex;flex-direction:column;gap:6px;text-shadow:0 1px 12px rgba(0,0,0,.7)}
 .veh-line{font-size:15px;font-weight:500;color:var(--text2)}
 #v-plan h1{font-family:var(--display);font-size:46px;font-weight:600;line-height:1;margin:0;letter-spacing:.3px}
@@ -329,16 +332,18 @@ dialog .toggle .t2{font-size:13px;line-height:1.4;margin-top:2px}
   background:radial-gradient(closest-side at 25% 60%,rgba(255,60,60,.55),transparent),radial-gradient(closest-side at 75% 60%,rgba(60,120,255,.55),transparent);
   animation:siren .5s steps(1) infinite}
 @keyframes siren{0%{opacity:1;filter:hue-rotate(0)}50%{opacity:1;filter:hue-rotate(180deg)}}
-#ajabaja .emo{position:relative;font-size:64px;line-height:1;display:inline-block;animation:wag 0.9s ease-in-out infinite;transform-origin:50% 90%}
-@keyframes wag{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
-#ajabaja h2{position:relative;font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:1px;margin:12px 0 6px}
+/* Skylten med fordonets gräns, som vickar till när rutan öppnas */
+#ajabaja .rs{--d:112px;position:relative;display:flex;margin:4px auto 0;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#ajabaja[open] .rs{animation:nudge .5s .35s ease-in-out 2}
+@keyframes nudge{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+#ajabaja h2{position:relative;font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:1px;margin:16px 0 6px}
 #ajabaja p{position:relative;font-size:16px;color:var(--text2);margin:0 0 18px}
 #ajabaja .row{position:relative;display:flex;flex-direction:column;gap:10px}
 #ajabaja .cta{height:50px}
 #ajabaja .cta.ghost{font-size:14px;letter-spacing:1px}
 #ajabaja[open]{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){#ajabaja .lights,#ajabaja .emo,#ajabaja[open]{animation:none}}
+@media (prefers-reduced-motion:reduce){#ajabaja .lights,#ajabaja[open] .rs,#ajabaja[open]{animation:none}}
 
 /* ---------- Settings ---------- */
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--dialog);color:var(--text);padding:20px;width:min(92vw,420px)}
@@ -364,13 +369,28 @@ dialog .row .cta{height:48px;font-size:16px}
 .wel-list{list-style:none;padding:0;margin:4px 0 20px;display:flex;flex-direction:column;gap:12px}
 .wel-list li{display:flex;gap:12px;align-items:center;font-size:15px}
 .wel-list svg{color:var(--accent);flex-shrink:0}
-.veh-t{position:relative;aspect-ratio:1/1.1;border:1px solid var(--line2);border-radius:14px;overflow:hidden;padding:0;background:var(--card);
-  text-align:left;display:flex;flex-direction:column;justify-content:flex-end}
-.veh-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.veh-t::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.88))}
-.veh-t .n,.veh-t .s{position:relative;z-index:1;padding:0 10px}
-.veh-t .n{font-size:15px;font-weight:600;line-height:1.2;color:#fff}
-.veh-t .s{font-size:12px;line-height:1.3;color:rgba(255,255,255,.75);padding-bottom:10px;margin-top:2px}
+/* Fordonskort: bilden överst, sedan namnet, skylten med maxhastigheten och vilka vägar rutten använder */
+.veh-t{position:relative;border:1px solid var(--line2);border-radius:16px;overflow:hidden;padding:0;background:var(--card);color:var(--text);
+  text-align:left;display:flex;flex-direction:column;align-items:stretch;cursor:pointer}
+.veh-t img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#000}
+.veh-t .b{display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px}
+.veh-t .n{font-size:16px;font-weight:700;line-height:1.2}
+.veh-t .m{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text2)}
+.veh-t .s{font-size:13px;line-height:1.35;color:var(--muted)}
+/* Fordonet man redan valt, när man går tillbaka med Byt fordon */
+.veh-t[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.veh-t .ck{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:999px;background:var(--accent);color:var(--accent-ink);display:none;align-items:center;justify-content:center}
+.veh-t[aria-current="true"] .ck{display:flex}
+.veh-t .mx{white-space:nowrap}
+/* Smala telefoner: lite mindre luft och text, så att namnet och "max 30 km/h" får plats */
+@media (max-width:360px){
+  #welcome{padding:16px}
+  .veh{gap:8px}
+  .veh-t .b{padding:8px 8px 10px;gap:5px}
+  .veh-t .n{font-size:15px}
+  .veh-t .m{font-size:13px;gap:6px}
+  .veh-t .rs{--d:24px}
+}
 .spin{width:18px;height:18px;border-radius:999px;border:2px solid rgba(0,0,0,.25);border-top-color:#000;animation:sp .8s linear infinite;margin-right:10px}
 @keyframes sp{to{transform:rotate(360deg)}}
 
@@ -786,7 +806,7 @@ h1{font-family:inherit}
     </div>
 
     <p class="acct-out" id="acctOut" hidden><button type="button" class="lnk-btn quiet" id="signOut" data-i18n="signOut">Logga ut</button><button type="button" class="lnk-btn danger" id="delAcct" data-i18n="delAcct">Radera mitt konto</button></p>
-    <p class="ver">Slowlane · version 52</p>
+    <p class="ver">Slowlane · version 53</p>
   </div>
 </section>
 
@@ -805,11 +825,11 @@ h1{font-family:inherit}
   </button>
 </nav>
 
-<dialog id="ajabaja" aria-labelledby="ajaTitle">
+<dialog id="ajabaja" aria-labelledby="ajaTitle" aria-describedby="ajaText">
   <div class="lights" aria-hidden="true"></div>
-  <div class="emo" id="ajaEmo" aria-hidden="true">☝️</div>
+  <div class="rs" id="ajaSign" role="img" aria-label="Skylt: högst 30 km/h">30</div>
   <h2 id="ajaTitle">Aja baja!</h2>
-  <p id="ajaText">Inte tillåtet. Kan bli tråkiga påföljder samt registreringsbesiktning.</p>
+  <p id="ajaText">Över 30 km/h är inte tillåtet. Kan bli tråkiga påföljder samt registreringsbesiktning.</p>
   <div class="row">
     <button class="cta" id="ajaOk" type="button">Okej, 30 km/h</button>
     <button class="cta ghost" id="ajaKeep" type="button">Det är inte en A-traktor</button>
@@ -933,7 +953,7 @@ h1{font-family:inherit}
       suggAria:'Sökförslag', clear:'Rensa', recentHd:'Senaste', resultsHd:'Förslag', noHits:'Inga träffar. Prova en gatuadress eller ett ortnamn.', searching:'Söker…', typeMore:'Skriv minst tre tecken för att söka.', from:'Från', to:'Till', addrPh:'Adress eller plats', myPos:'Min position', safetyHd:'Vägtyper längs rutten', whyHd:'Varför den här rutten?', wOk:'Rutten följer vägen en bil skulle ta och kontrollerades mot motorväg och motortrafikled i OpenStreetMap. Inga sådana vägar på rutten. Restiden är räknad med fordonets maxhastighet.', wOkMoped:'Rutten följer vägen en bil skulle ta och kontrollerades mot motorväg, motortrafikled och vägar där moped är förbjuden i OpenStreetMap. Inga sådana vägar på rutten. Restiden är räknad med fordonets maxhastighet.', wRejMoped:'Den snabbaste vägen med bilprofil ({t}, {d}) går {m} på väg där moped är förbjuden enligt OpenStreetMap{n}, och avvisades. Den visas streckad på kartan, den förbjudna delen i rött.', wRejHintMoped:'Får moped köra där i verkligheten är vägen felmärkt i OpenStreetMap och kan rättas där.', wOkSlower:'Bilvägen ({t}) var laglig men användes inte.', wRej:'Den snabbaste vägen med bilprofil ({t}, {d}) går {m} på väg som i OpenStreetMap är märkt som motorväg eller motortrafikled{n}, och avvisades. Den visas streckad på kartan, den förbjudna delen i rött.', wRejHint:'Har vägen inte gröna skyltar i verkligheten är den felmärkt i OpenStreetMap och kan rättas där.', wRerouted:'En laglig variant med bilprofil hittades ({t}).', wSlow:'Kontrollen av den snabbare vägen tog för lång tid, så mopedprofilen användes. Den är alltid laglig men undviker alla större vägar.', wFailed:'Kontrollen mot OpenStreetMap kunde inte görasjust nu, så mopedprofilen användes. Den undviker alla större vägar.', wNoRoute:'Ingen rutt med bilprofil hittades, så mopedprofilen användes.', wBike:'Moped klass II räknas med cykelprofil, där cykelbanor är tillåtna.', wChosenAuto:'Vald rutt: bilprofil, kontrollerad.', wChosenScooter:'Vald rutt: mopedprofil.', wSafe:'Säkrast är valt: rutten med minst sträcka på snabba vägar.', legendRej:'avvisad rutt', wTech:'Tekniskt', wSrc:'Källa för gröna vägar', legendForbid:'märkt motorväg/motortrafikled', legendForbidMoped:'förbjuden för moped', ferryWarn:'Rutten innehåller {n} färja/färjor, kontrollera tider och att fordonet får åka med.', tooLong:'Rutten är för lång för analys av vägtyper.', segSafe:'Cykelbana och lugna vägar (≤50)', segCalm:'Lugna vägar (≤50)', segMid:'60–70-vägar', segHigh:'80-vägar och snabbare', segUnk:'Okänd hastighet', bSafe:'Lugn', bMid:'Blandad', bHigh:'Mycket snabba vägar', optSafe:'Säkrast', optFast:'Snabbast', optSame:'Ingen säkrare väg hittades', lessHigh:'{d} mindre 80-väg', cycleKm:'varav {d} cykelbana', warnBike:'Rutten använder cykelbanor där moped klass II får köra. Skylten ”ej moped” gäller alltid, och kartdata kan vara ofullständig.',
       calc:'Beräkna rutt', calcing:'Beräknar', calcPos:'Hämtar position', calcRoutes:'Söker vägar', calcCheck:'Kontrollerar motorvägar', calcSafety:'Väger säkerhet', resAria:'Rutt och restid', back:'Tillbaka',
       dist:'Sträcka', arrival:'Ankomst', startNav:'Starta navigering', attr:'Rutt: Valhalla via Stadia Maps · Kartdata', navAria:'Navigering',
-      end:'Avsluta', ajaText:'Inte tillåtet. Kan bli tråkiga påföljder samt registreringsbesiktning.', ajaOk:'Okej, 30 km/h', ajaKeep:'Det är inte en A-traktor', themeLbl:'Fordon och tema', pBil:'Mopedbil', hBil:'Tema: grafit och lila. Max 45 km/h, motorväg och motortrafikled undviks. Får inte köra på cykelbana.', bTitle:'Sakta i backarna!', bText:'Över 45 km/h? En mopedbil är begränsad till 45 km/h. Går den fortare räknas den inte längre som mopedbil.', bOk:'Okej, 45 km/h', bKeep:'Det är ingen mopedbil', speedHelpB:'Används för ruttval, restid och ankomsttid under navigeringen. Mopedbil: 45 km/h.', pMoped1:'Moped klass I', hMoped1:'Tema: neon och kolfiber. Max 45 km/h, motorväg och motortrafikled undviks. Får inte köra på cykelbana.', m1Title:'Full gas – men inte mer!', m1Text:'Över 45 km/h? Då är det ingen moped klass I längre utan en motorcykel, med krav på mc-körkort.', m1Ok:'Okej, 45 km/h', m1Keep:'Det är en lätt motorcykel', speedHelpM1:'Används för ruttval, restid och ankomsttid under navigeringen. Moped klass I: 45 km/h.', wxHd:'Väder längs vägen', wxNow:'just nu', wxIce:'Halkrisk', wxGust:'Kraftig byvind {v} m/s', wxFog:'Dimma, dålig sikt', wxThunder:'Åska', wxDark:'Mörkt vid ankomst', wxHeavy:'Kraftigt regn', wxSnow:'Snö', wxCalm:'Inga varningar längs vägen.', wxSoonRain:'Regn om ca {m} min', wxSoonSnow:'Snöfall om ca {m} min', wxSoonIce:'Halkrisk längre fram, sänk farten', wxSoonGust:'Kraftiga vindbyar längre fram', wxSoonFog:'Dimma längre fram, tänd belysningen', wxDusk:'Det börjar skymma, tänd belysningen', wxStart:'Avresa', pEpa:'EPA/A-traktor', pMoped:'Moped klass II', hEpa:'Tema: midnattssvart. Max 30 km/h, motorväg och motortrafikled undviks.', hMoped:'Tema: retrosolnedgång. Max 30 km/h, kör på cykelbana där det är tillåtet.', ksTitle:'Hoppsan!', ksText:'Över 30 km/h? Är det en moped eller en motorcykel?', ksOk:'Moped, 30 km/h', ksKeep:'Motorcykel', speedHelpKs:'Används för ruttval, restid och ankomsttid under navigeringen. Moped klass II: 30 km/h.',
+      end:'Avsluta', ajaText:'Över 30 km/h är inte tillåtet. Kan bli tråkiga påföljder samt registreringsbesiktning.', ajaSign:'Skylt: högst {v} km/h', ajaOk:'Okej, 30 km/h', ajaKeep:'Det är inte en A-traktor', themeLbl:'Fordon och tema', pBil:'Mopedbil', hBil:'Tema: grafit och lila. Max 45 km/h, motorväg och motortrafikled undviks. Får inte köra på cykelbana.', bTitle:'Sakta i backarna!', bText:'Över 45 km/h? En mopedbil är begränsad till 45 km/h. Går den fortare räknas den inte längre som mopedbil.', bOk:'Okej, 45 km/h', bKeep:'Det är ingen mopedbil', speedHelpB:'Används för ruttval, restid och ankomsttid under navigeringen. Mopedbil: 45 km/h.', pMoped1:'Moped klass I', hMoped1:'Tema: neon och kolfiber. Max 45 km/h, motorväg och motortrafikled undviks. Får inte köra på cykelbana.', m1Title:'Full gas – men inte mer!', m1Text:'Över 45 km/h? Då är det ingen moped klass I längre utan en motorcykel, med krav på mc-körkort.', m1Ok:'Okej, 45 km/h', m1Keep:'Det är en lätt motorcykel', speedHelpM1:'Används för ruttval, restid och ankomsttid under navigeringen. Moped klass I: 45 km/h.', wxHd:'Väder längs vägen', wxNow:'just nu', wxIce:'Halkrisk', wxGust:'Kraftig byvind {v} m/s', wxFog:'Dimma, dålig sikt', wxThunder:'Åska', wxDark:'Mörkt vid ankomst', wxHeavy:'Kraftigt regn', wxSnow:'Snö', wxCalm:'Inga varningar längs vägen.', wxSoonRain:'Regn om ca {m} min', wxSoonSnow:'Snöfall om ca {m} min', wxSoonIce:'Halkrisk längre fram, sänk farten', wxSoonGust:'Kraftiga vindbyar längre fram', wxSoonFog:'Dimma längre fram, tänd belysningen', wxDusk:'Det börjar skymma, tänd belysningen', wxStart:'Avresa', pEpa:'EPA/A-traktor', pMoped:'Moped klass II', hEpa:'Tema: midnattssvart. Max 30 km/h, motorväg och motortrafikled undviks.', hMoped:'Tema: retrosolnedgång. Max 30 km/h, kör på cykelbana där det är tillåtet.', ksTitle:'Hoppsan!', ksText:'Över 30 km/h? Är det en moped eller en motorcykel?', ksOk:'Moped, 30 km/h', ksKeep:'Motorcykel', speedHelpKs:'Används för ruttval, restid och ankomsttid under navigeringen. Moped klass II: 30 km/h.',
       speedLbl:'Fordonets maxhastighet', speedHelp:'Används för ruttval, restid och ankomsttid under navigeringen. A-traktor: 30 km/h.', cancel:'Avbryt', save:'Spara', langLbl:'Språk',
       atSpeed:'vid {v} km/h', etaSub:'Ankomst vid max {v} km/h', left:'{t} · {d} kvar', min:'min', h:'h',
       muteOn:'Slå på röst', muteOff:'Stäng av röst', waitGps:'Väntar på GPS…', wakeWarn:'Telefonen kan släcka skärmen under resan, och då stannar vägledningen. Stäng av automatisk skärmlåsning medan du kör.', arrived:'Du är framme.', offRoute:'Du har lämnat rutten. Beräknar ny rutt…',
@@ -1001,7 +1021,7 @@ h1{font-family:inherit}
       welPriv:'Andra ser bara ditt smeknamn, aldrig din e-post.', welBack:'‹ Byt fordon', welRetry:'Försök igen',
       welGisFail:'Inloggningen gick inte att visa. Kontrollera att du är uppkopplad.',
       welMe:'Vad ska andra se?', welLater:'Allt går att ändra under Jag.', welGo:'Kom igång', welNickNeed:'Välj ett smeknamn på 3–16 tecken.',
-      welMax:'max {v} km/h', welBike:'cykelbana', endAsk:'Avsluta navigeringen?',
+      welMax:'max {v} km/h', welRoadsEpa:'Undviker motorväg och motortrafikled', welRoadsBike:'Kör på cykelbana där det är tillåtet', welRoadsNoBike:'Undviker motorväg, ingen cykelbana', endAsk:'Avsluta navigeringen?',
       toPh:'Sök adress eller plats', fromLbl:'Startar från', change:'Ändra', changeFrom:'Ändra var du startar', meetNow:'nu',
       legalOk:'Laglig väg för {v}', legalOkSub:'Kontrollerad mot motorväg och motortrafikled i OpenStreetMap · följ alltid skyltarna',
       legalOkSubMoped:'Kontrollerad mot motorväg, motortrafikled och mopedförbud i OpenStreetMap · följ alltid skyltarna',
@@ -1017,7 +1037,7 @@ h1{font-family:inherit}
       suggAria:'Suggestions', clear:'Clear', recentHd:'Recent', resultsHd:'Suggestions', noHits:'No matches. Try a street address or a town name.', searching:'Searching…', typeMore:'Type at least three characters to search.', from:'From', to:'To', addrPh:'Address or place', myPos:'My location', safetyHd:'Road types along the route', whyHd:'Why this route?', wOk:'The route follows the road a car would take and was checked against motorways and expressways in OpenStreetMap. No such roads on the route. Travel time is calculated at your vehicle’s max speed.', wOkMoped:'The route follows the road a car would take and was checked against motorways, expressways and roads closed to mopeds in OpenStreetMap. No such roads on the route. Travel time is calculated at your vehicle’s max speed.', wRejMoped:'The fastest car-profile road ({t}, {d}) runs {m} on a road closed to mopeds in OpenStreetMap{n}, and was rejected. It is shown dashed on the map, the forbidden part in red.', wRejHintMoped:'If mopeds are allowed there in reality, the road is mis-tagged in OpenStreetMap and can be fixed there.', wOkSlower:'The car route ({t}) was legal but not used.', wRej:'The fastest car-profile road ({t}, {d}) runs {m} on a road tagged as motorway or expressway in OpenStreetMap{n}, and was rejected. It is shown dashed on the map, the forbidden part in red.', wRejHint:'If that road has no green signs in reality, it is mis-tagged in OpenStreetMap and can be fixed there.', wRerouted:'A legal car-profile variant was found ({t}).', wSlow:'Checking the faster route took too long, so the moped profile was used. It is always legal but avoids all larger roads.', wFailed:'The OpenStreetMap check could not be done right now, so the moped profile was used. It avoids all larger roads.', wNoRoute:'No car-profile route was found, so the moped profile was used.', wBike:'Class II mopeds are routed with a bicycle profile, where cycle paths are allowed.', wChosenAuto:'Chosen route: car profile, checked.', wChosenScooter:'Chosen route: moped profile.', wSafe:'Safest is selected: the route with the least distance on fast roads.', legendRej:'rejected route', wTech:'Technical', wSrc:'Source for green roads', legendForbid:'tagged motorway/expressway', legendForbidMoped:'closed to mopeds', ferryWarn:'The route includes {n} ferry crossing(s); check times and that your vehicle is allowed on board.', tooLong:'The route is too long for road type analysis.', segSafe:'Cycle paths and calm roads (≤50)', segCalm:'Calm roads (≤50)', segMid:'60–70 roads', segHigh:'80 roads and faster', segUnk:'Unknown speed', bSafe:'Calm', bMid:'Mixed', bHigh:'Very fast roads', optSafe:'Safest', optFast:'Fastest', optSame:'No safer route found', lessHigh:'{d} less on 80 roads', cycleKm:'of which {d} cycle path', warnBike:'The route uses cycle paths where class II mopeds are allowed. A “no mopeds” sign always applies, and map data can be incomplete.',
       calc:'Calculate route', calcing:'Calculating', calcPos:'Getting your location', calcRoutes:'Finding roads', calcCheck:'Checking motorways', calcSafety:'Weighing safety', resAria:'Route and travel time', back:'Back',
       dist:'Distance', arrival:'Arrival', startNav:'Start navigation', attr:'Route: Valhalla via Stadia Maps · Map data', navAria:'Navigation',
-      end:'End', ajaText:'Not allowed. Could mean nasty penalties and a re-registration inspection.', ajaOk:'Okay, 30 km/h', ajaKeep:'It’s not an A-tractor', themeLbl:'Vehicle and theme', pBil:'Moped car', hBil:'Theme: graphite and purple. Max 45 km/h, motorways and expressways avoided. Not allowed on cycle paths.', bTitle:'Easy, speedster!', bText:'Over 45 km/h? A moped car is limited to 45 km/h. Any faster and it no longer counts as a moped car.', bOk:'Okay, 45 km/h', bKeep:'It’s not a moped car', speedHelpB:'Used for route choice, travel time and arrival time during navigation. Moped car: 45 km/h.', pMoped1:'Class I moped', hMoped1:'Theme: neon and carbon. Max 45 km/h, motorways and expressways avoided. Not allowed on cycle paths.', m1Title:'Full throttle – but no more!', m1Text:'Over 45 km/h? Then it’s no longer a class I moped but a motorcycle, which needs a motorcycle licence.', m1Ok:'Okay, 45 km/h', m1Keep:'It’s a light motorcycle', speedHelpM1:'Used for route choice, travel time and arrival time during navigation. Class I moped: 45 km/h.', wxHd:'Weather along the way', wxNow:'right now', wxIce:'Risk of ice', wxGust:'Strong gusts {v} m/s', wxFog:'Fog, poor visibility', wxThunder:'Thunder', wxDark:'Dark on arrival', wxHeavy:'Heavy rain', wxSnow:'Snow', wxCalm:'No warnings along the way.', wxSoonRain:'Rain in about {m} min', wxSoonSnow:'Snow in about {m} min', wxSoonIce:'Risk of ice ahead, slow down', wxSoonGust:'Strong gusts ahead', wxSoonFog:'Fog ahead, switch on your lights', wxDusk:'It’s getting dark, switch on your lights', wxStart:'Depart', pEpa:'EPA/A-tractor', pMoped:'Class II moped', hEpa:'Theme: midnight black. Max 30 km/h, motorways and expressways avoided.', hMoped:'Theme: retro sunset. Max 30 km/h, uses cycle paths where allowed.', ksTitle:'Whoa there!', ksText:'Over 30 km/h? Is this a moped or a motorcycle?', ksOk:'Moped, 30 km/h', ksKeep:'Motorcycle', speedHelpKs:'Used for route choice, travel time and arrival time during navigation. Class II moped: 30 km/h.',
+      end:'End', ajaText:'Over 30 km/h is not allowed. Could mean nasty penalties and a re-registration inspection.', ajaSign:'Sign: max {v} km/h', ajaOk:'Okay, 30 km/h', ajaKeep:'It’s not an A-tractor', themeLbl:'Vehicle and theme', pBil:'Moped car', hBil:'Theme: graphite and purple. Max 45 km/h, motorways and expressways avoided. Not allowed on cycle paths.', bTitle:'Easy, speedster!', bText:'Over 45 km/h? A moped car is limited to 45 km/h. Any faster and it no longer counts as a moped car.', bOk:'Okay, 45 km/h', bKeep:'It’s not a moped car', speedHelpB:'Used for route choice, travel time and arrival time during navigation. Moped car: 45 km/h.', pMoped1:'Class I moped', hMoped1:'Theme: neon and carbon. Max 45 km/h, motorways and expressways avoided. Not allowed on cycle paths.', m1Title:'Full throttle – but no more!', m1Text:'Over 45 km/h? Then it’s no longer a class I moped but a motorcycle, which needs a motorcycle licence.', m1Ok:'Okay, 45 km/h', m1Keep:'It’s a light motorcycle', speedHelpM1:'Used for route choice, travel time and arrival time during navigation. Class I moped: 45 km/h.', wxHd:'Weather along the way', wxNow:'right now', wxIce:'Risk of ice', wxGust:'Strong gusts {v} m/s', wxFog:'Fog, poor visibility', wxThunder:'Thunder', wxDark:'Dark on arrival', wxHeavy:'Heavy rain', wxSnow:'Snow', wxCalm:'No warnings along the way.', wxSoonRain:'Rain in about {m} min', wxSoonSnow:'Snow in about {m} min', wxSoonIce:'Risk of ice ahead, slow down', wxSoonGust:'Strong gusts ahead', wxSoonFog:'Fog ahead, switch on your lights', wxDusk:'It’s getting dark, switch on your lights', wxStart:'Depart', pEpa:'EPA/A-tractor', pMoped:'Class II moped', hEpa:'Theme: midnight black. Max 30 km/h, motorways and expressways avoided.', hMoped:'Theme: retro sunset. Max 30 km/h, uses cycle paths where allowed.', ksTitle:'Whoa there!', ksText:'Over 30 km/h? Is this a moped or a motorcycle?', ksOk:'Moped, 30 km/h', ksKeep:'Motorcycle', speedHelpKs:'Used for route choice, travel time and arrival time during navigation. Class II moped: 30 km/h.',
       speedLbl:'Vehicle max speed', speedHelp:'Used for route choice, travel time and arrival time during navigation. A-tractor: 30 km/h.', cancel:'Cancel', save:'Save', langLbl:'Language',
       atSpeed:'at {v} km/h', etaSub:'Arrival at max {v} km/h', left:'{t} · {d} left', min:'min', h:'h',
       muteOn:'Turn voice on', muteOff:'Turn voice off', waitGps:'Waiting for GPS…', wakeWarn:'Your phone may turn the screen off during the trip, which stops the guidance. Turn off automatic screen lock while you ride.', arrived:'You have arrived.', offRoute:'You left the route. Calculating a new route…',
@@ -1085,7 +1105,7 @@ h1{font-family:inherit}
       welPriv:'Others only see your nickname, never your email.', welBack:'‹ Change vehicle', welRetry:'Try again',
       welGisFail:'Couldn’t show the sign-in. Check that you’re online.',
       welMe:'What should others see?', welLater:'You can change all of this under Me.', welGo:'Get started', welNickNeed:'Choose a nickname of 3–16 characters.',
-      welMax:'max {v} km/h', welBike:'cycle paths', endAsk:'End navigation?',
+      welMax:'max {v} km/h', welRoadsEpa:'Avoids motorways and expressways', welRoadsBike:'Uses cycle paths where allowed', welRoadsNoBike:'Avoids motorways, no cycle paths', endAsk:'End navigation?',
       toPh:'Search address or place', fromLbl:'Starting from', change:'Change', changeFrom:'Change where you start', meetNow:'now',
       legalOk:'Legal route for {v}', legalOkSub:'Checked against motorways and expressways in OpenStreetMap · always follow the signs',
       legalOkSubMoped:'Checked against motorways, expressways and moped bans in OpenStreetMap · always follow the signs',
@@ -1132,14 +1152,14 @@ h1{font-family:inherit}
 
   // ---------- Teman ----------
   const THEMES = {
-    epa:       { name: () => T('pEpa'),   about: () => T('hEpa'),   hero: 'epa-hero.webp',       fog: 'epa-fog.webp', def: 30, limit: 30, color: '#000000', emo: '☝️',
+    epa:       { name: () => T('pEpa'),   about: () => T('hEpa'),   hero: 'epa-hero.webp',       fog: 'epa-fog.webp', def: 30, limit: 30, color: '#000000', roads: () => T('welRoadsEpa'),
                  title: () => 'Aja baja!',    text: () => T('ajaText'), ok: () => T('ajaOk'), keep: () => T('ajaKeep'), help: () => T('speedHelp') },
-    moped2:    { name: () => T('pMoped'), about: () => T('hMoped'), hero: 'moped2-hero.webp',    fog: 'dust.webp',    def: 30, limit: 30, color: '#0c1430', emo: '🛵', bike: true,
+    moped2:    { name: () => T('pMoped'), about: () => T('hMoped'), hero: 'moped2-hero.webp',    fog: 'dust.webp',    def: 30, limit: 30, color: '#0c1430', bike: true, roads: () => T('welRoadsBike'),
                  wxHero: { sun: 'moped2-hero.webp', rain: 'moped2-rain.webp', cool: 'moped2-cool.webp', cold: 'moped2-cold.webp' },
                  title: () => T('ksTitle'),   text: () => T('ksText'),  ok: () => T('ksOk'),  keep: () => T('ksKeep'),  help: () => T('speedHelpKs') },
-    mopedbil:  { name: () => T('pBil'),   about: () => T('hBil'),   hero: 'mopedbil-hero.webp',  fog: 'epa-fog.webp', def: 45, limit: 45, color: '#08060b', emo: '🚗',
+    mopedbil:  { name: () => T('pBil'),   about: () => T('hBil'),   hero: 'mopedbil-hero.webp',  fog: 'epa-fog.webp', def: 45, limit: 45, color: '#08060b', roads: () => T('welRoadsNoBike'),
                  title: () => T('bTitle'),    text: () => T('bText'),   ok: () => T('bOk'),   keep: () => T('bKeep'),   help: () => T('speedHelpB') },
-    moped1:    { name: () => T('pMoped1'), about: () => T('hMoped1'), hero: 'moped1-hero.webp',   fog: 'epa-fog.webp', def: 45, limit: 45, color: '#050605', emo: '🏍️',
+    moped1:    { name: () => T('pMoped1'), about: () => T('hMoped1'), hero: 'moped1-hero.webp',   fog: 'epa-fog.webp', def: 45, limit: 45, color: '#050605', roads: () => T('welRoadsNoBike'),
                  title: () => T('m1Title'),   text: () => T('m1Text'),  ok: () => T('m1Ok'),  keep: () => T('m1Keep'),  help: () => T('speedHelpM1') }
   };
   const LEGACY = { f11: 'epa', ks50: 'moped2', lgf: 'moped1', traktor40: 'mopedbil' };
@@ -1164,7 +1184,6 @@ h1{font-family:inherit}
     const hero = heroFor(t); if ($('heroImg').getAttribute('src') !== hero) $('heroImg').src = hero;
     document.querySelectorAll('.hero .fog').forEach(f => { f.src = t.fog; });
     const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = t.color;
-    $('ajaEmo').textContent = t.emo;
     $('profName').textContent = t.name();
     renderThemeTexts();
     // kartornas ruttfärg följer temat
@@ -1174,8 +1193,7 @@ h1{font-family:inherit}
   }
   function renderThemeTexts() {
     const t = TH();
-    $('ajaTitle').textContent = t.title(); $('ajaText').textContent = t.text();
-    $('ajaOk').textContent = t.ok(); $('ajaKeep').textContent = t.keep();
+    fillLimitDialog(t);
     $('speedHelp').textContent = t.help();
     $('profName').textContent = t.name();
     $('profHelp').textContent = THEMES[$('themeIn').value || theme].about();
@@ -1241,10 +1259,15 @@ h1{font-family:inherit}
   });
 
   // ---------- Aja baja ----------
+  // Skylten visar fordonets gräns, texterna är fordonets egna
+  function fillLimitDialog(t) {
+    $('ajaSign').textContent = t.limit; $('ajaSign').setAttribute('aria-label', T('ajaSign', { v: t.limit }));
+    $('ajaTitle').textContent = t.title(); $('ajaText').textContent = t.text();
+    $('ajaOk').textContent = t.ok(); $('ajaKeep').textContent = t.keep();
+  }
   function showLimitDialog(tk) {
     const t = THEMES[tk];
-    $('ajaEmo').textContent = t.emo; $('ajaTitle').textContent = t.title(); $('ajaText').textContent = t.text();
-    $('ajaOk').textContent = t.ok(); $('ajaKeep').textContent = t.keep();
+    fillLimitDialog(t);
     $('ajabaja').dataset.limit = t.limit;
     $('ajabaja').showModal();
   }
@@ -3408,6 +3431,9 @@ h1{font-family:inherit}
   let guard = false, skipPop = false;
   const screen = () => !S.hidden ? 'search' : ['v-nav', 'v-res', 'v-near', 'v-pick', 'v-grp', 'v-me'].find(id => $(id).classList.contains('on')) || 'plan';
   function syncBack() {
+    // Ett steg tillbaka pågår (history.back är inte klart direkt). popstate stämmer av när det är klart,
+    // annars hamnar en ny post före den som tas bort, och nästa Tillbaka lämnar appen.
+    if (skipPop) return;
     const deep = screen() !== 'plan';
     if (deep && !guard) { history.pushState({ slowlane: 1 }, ''); guard = true; }
     else if (!deep && guard) { guard = false; skipPop = true; history.back(); }
@@ -3422,7 +3448,7 @@ h1{font-family:inherit}
     else if (s === 'v-grp' || s === 'v-me') showTab('v-plan');   // Tillbaka från en flik går till Kör
   }
   window.addEventListener('popstate', () => {
-    if (skipPop) { skipPop = false; return; }
+    if (skipPop) { skipPop = false; syncBack(); return; }
     guard = false;
     stepBack();
     syncBack();
@@ -3445,6 +3471,10 @@ h1{font-family:inherit}
     $('welHero').hidden = n === 1; $('welHero').style.backgroundImage = `url(${TH().hero})`;
     $('welcome').setAttribute('aria-labelledby', n === 1 ? 'welTitle' : 'welTitle' + n);
     $('welcome').scrollTop = 0;
+    // tillbaka med Byt fordon: det fordon man valde är markerat
+    if (n === 1) $('welList').querySelectorAll('.veh-t').forEach(b => {
+      if (b.dataset.k === store.get('theme', null)) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
     if (n === 2) { $('welKicker2').textContent = 'Slowlane · ' + TH().name(); renderSignIn(); }
     if (n === 3) {
       $('welKicker3').textContent = T('signedAs', { e: supa.email || 'Google' });
@@ -3462,15 +3492,22 @@ h1{font-family:inherit}
     loadGroups();   // smeknamnet följer med till grupperna
     liveSync(); renderRiders();
   };
+  // Bildens utsnitt i fordonskorten, så att fordonet hamnar mitt i den låga bilden
+  const VEH_POS = { epa: '25% 62%', moped2: '50% 58%', moped1: '50% 55%', mopedbil: '50% 55%' };
+  const CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>';
   function showWelcome(step) {
     $('welList').innerHTML = '';
     ['epa', 'moped2', 'moped1', 'mopedbil'].forEach(k => {
       const t = THEMES[k], b = document.createElement('button');
-      b.type = 'button'; b.className = 'veh-t';
-      b.innerHTML = '<img alt=""><span class="n"></span><span class="s"></span>';
-      b.querySelector('img').src = t.hero;
+      b.type = 'button'; b.className = 'veh-t'; b.dataset.k = k;
+      // skylten är bara bild: knappens namn är fordonet, "max 30 km/h" och vägarna
+      b.innerHTML = '<img alt=""><span class="b"><span class="n"></span><span class="m"><span class="rs" aria-hidden="true"></span><span class="mx"></span></span>'
+        + '<span class="s"></span></span><span class="ck" aria-hidden="true">' + CHECK + '</span>';
+      const img = b.querySelector('img'); img.src = t.hero; img.style.objectPosition = VEH_POS[k];
       b.querySelector('.n').textContent = t.name();
-      b.querySelector('.s').textContent = T('welMax', { v: t.def }) + (t.bike ? ' · ' + T('welBike') : '');
+      b.querySelector('.rs').textContent = t.def;
+      b.querySelector('.mx').textContent = T('welMax', { v: t.def });
+      b.querySelector('.s').textContent = t.roads();
       b.onclick = () => {
         theme = k; store.set('theme', k);
         speed = t.def; store.set('speed', speed);

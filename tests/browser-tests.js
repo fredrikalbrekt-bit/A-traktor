@@ -19,7 +19,8 @@
   }
 
   // Startar appen med de sparade värden testet behöver: inloggad, EPA, svenska. Allt från förra testet tas bort.
-  async function boot(saved = {}, rpc = {}) {
+  // welcome: vänta på välkomstrutan i stället för startsidan (för ett värde som är undefined sparas inget).
+  async function boot(saved = {}, rpc = {}, welcome = false) {
     Object.keys(localStorage).filter(k => k.startsWith('atp.') || k.startsWith('__')).forEach(k => localStorage.removeItem(k));
     const base = { theme: 'epa', speed: 30, lang: 'sv', nick: 'Testare',
       supa: { token: 't', refresh: 'r', exp: Date.now() / 1000 + 3600, anon: false, email: 'test@example.invalid' } };
@@ -28,7 +29,7 @@
     frame.src = '/index.html?test=1&n=' + Math.random();
     await new Promise(r => { frame.onload = r; });
     w = frame.contentWindow; d = w.document;
-    await until(() => on('v-plan') && !$('welcome').open, 'startsidan');
+    await until(() => welcome ? $('welcome').open : on('v-plan') && !$('welcome').open, welcome ? 'välkomstrutan' : 'startsidan');
     w.__seen = [];
   }
 
@@ -239,7 +240,9 @@
     const card = await until(() => $('meetCards').querySelector('.meet-card'), 'träffkortet');
     expect(!$('meetSec').hidden, 'rubriken Träffar syns inte');
     expect(card.textContent.includes('Fika vid macken') && card.textContent.includes('Testgruppen · 3 kommer'), 'kortet visar "' + card.textContent + '"');
-    expect(card.querySelector('.mc-day').textContent.toLowerCase().startsWith('idag'), 'dagen är "' + card.querySelector('.mc-day').textContent + '"');
+    // om kvällen är två timmar fram i morgon
+    const day = new Date(starts).toDateString() === new Date().toDateString() ? 'idag' : 'imorgon';
+    expect(card.querySelector('.mc-day').textContent.toLowerCase().startsWith(day), 'dagen är "' + card.querySelector('.mc-day').textContent + '", väntade ' + day);
     const go = [...card.querySelectorAll('button')].find(b => b.textContent === 'Kör hit');
     expect(go, 'ingen Kör hit-knapp');
     go.click();
@@ -307,11 +310,44 @@
     change('speedIn', '50');
     await until(() => $('ajabaja').open, 'Aja baja-rutan');
     expect($('ajaTitle').textContent === 'Full gas – men inte mer!', 'rubriken är "' + $('ajaTitle').textContent + '"');
+    expect($('ajaSign').textContent === '45', 'skylten visar ' + $('ajaSign').textContent);
     expect(saved('speed') === 50, 'den högre farten gällde inte medan rutan visades');
     $('ajaOk').click();
     expect(!$('ajabaja').open && saved('speed') === 45 && $('spVal').textContent === '45' && $('speedIn').value === '45', 'Okej satte inte 45 km/h');
     change('langIn', 'en');
     expect(saved('lang') === 'en' && tabBtn('v-grp').textContent.trim() === 'Group' && d.querySelector('#v-grp h1').textContent === 'Group', 'språket byttes inte: ' + tabBtn('v-grp').textContent.trim());
+  });
+
+  test('Aja baja: skylten visar fordonets gräns, och den högre farten går att behålla', async () => {
+    await boot();
+    tabBtn('v-me').click();
+    await until(() => on('v-me'), 'Jag');
+    change('speedIn', '40');
+    await until(() => $('ajabaja').open, 'Aja baja-rutan');
+    expect($('ajaSign').textContent === '30' && $('ajaSign').getAttribute('aria-label') === 'Skylt: högst 30 km/h', 'skylten är "' + $('ajaSign').textContent + '"');
+    expect($('ajaText').textContent.startsWith('Över 30 km/h') && $('ajabaja').getAttribute('aria-describedby') === 'ajaText', 'texten är "' + $('ajaText').textContent + '"');
+    $('ajaKeep').click();
+    expect(!$('ajabaja').open && saved('speed') === 40 && $('spVal').textContent === '40', 'Det är inte en A-traktor behöll inte 40 km/h');
+  });
+
+  test('Välkommen: fordonskort med bild, skylt och vägar, och Byt fordon visar det valda', async () => {
+    await boot({ theme: undefined, speed: undefined, supa: undefined }, {}, true);
+    const cards = [...$('welList').querySelectorAll('.veh-t')];
+    const want = [['EPA/A-traktor', '30', 'motortrafikled'], ['Moped klass II', '30', 'cykelbana där'], ['Moped klass I', '45', 'ingen cykelbana'], ['Mopedbil', '45', 'ingen cykelbana']];
+    expect(cards.length === 4, cards.length + ' fordonskort');
+    cards.forEach((c, i) => {
+      const [n, v, s] = want[i];
+      expect(c.querySelector('img').getAttribute('src').endsWith('-hero.webp') && c.querySelector('.n').textContent === n
+        && c.querySelector('.rs').textContent === v && c.querySelector('.mx').textContent === `max ${v} km/h` && c.querySelector('.s').textContent.includes(s),
+        'kortet för ' + n + ' är "' + c.textContent + '"');
+    });
+    expect(!cards.some(c => c.hasAttribute('aria-current')), 'ett fordon var markerat innan något valts');
+    cards[2].click();
+    await until(() => !d.querySelector('#welcome [data-step="2"]').hidden, 'steg 2');
+    expect(saved('theme') === 'moped1' && saved('speed') === 45 && d.documentElement.dataset.theme === 'moped1', 'moped klass I valdes inte');
+    $('welBack').click();
+    expect(!d.querySelector('#welcome [data-step="1"]').hidden, 'Byt fordon visade inte fordonen');
+    expect(cards[2].getAttribute('aria-current') === 'true' && cards.filter(c => c.hasAttribute('aria-current')).length === 1, 'moped klass I är inte markerat');
   });
 
   test('Jag: smeknamn och Visa min position följer reglerna', async () => {
