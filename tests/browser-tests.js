@@ -202,6 +202,36 @@
     expect(w.__activeWatchers() === 0, 'GPS-bevakningen är kvar');
   });
 
+  test('Navigering: Sedan visar svängen efter när den kommer strax efter, och farten står vid skylten', async () => {
+    await boot(); fakeSearch();
+    // en rutt med två svängar 200 m från varandra
+    let pts, i1, i2;
+    w.__route = body => {
+      const [a, b] = body.locations, r = w.__tripFor(body);
+      pts = w.__line([a.lat, a.lon], [b.lat, b.lon]);
+      const n = pts.length - 1; i1 = Math.round(n * 0.4); i2 = i1 + 8;
+      const mk = (type, instruction, idx) => ({ type, instruction, verbal_pre_transition_instruction: instruction, begin_shape_index: idx, length: 0.2, time: 24, street_names: [] });
+      r.trip.legs[0].maneuvers = [mk(1, 'Kör norrut på Testgatan.', 0), mk(10, 'Sväng höger in på Provvägen.', i1), mk(15, 'Sväng vänster in på Prövogatan.', i2), mk(4, 'Du är framme.', n)];
+      return w.__json(r);
+    };
+    await chooseTo();
+    await until(() => on('v-res'), 'resultatvyn');
+    $('startNav').click();
+    await until(() => on('v-nav'), 'navigeringen');
+    expect($('nMax').textContent === '30' && !$('nMax').hidden, 'skylten visar "' + $('nMax').textContent + '"');
+    expect($('nText').textContent === 'Sväng höger in på Provvägen.', 'instruktionen är "' + $('nText').textContent + '"');
+    await until(() => !$('nThen').hidden, 'Sedan');
+    expect($('nThenTx').textContent === 'Sväng vänster in på Prövogatan.' && $('nThenIco').querySelector('svg'), 'Sedan visar "' + $('nThenTx').textContent + '"');
+    // förbi första svängen i 36 km/h: nästa är vänster, och efter den är det mer än 400 m till målet
+    const t0 = Date.now();
+    for (let i = 0; i <= i1 + 2; i++) { w.__fix({ lat: pts[i][0], lng: pts[i][1], acc: 5, speed: 10, t: t0 + i * 2500 }); await sleep(5); }
+    await until(() => $('nText').textContent === 'Sväng vänster in på Prövogatan.', 'nästa sväng efter den första');
+    expect($('nThen').hidden, 'Sedan syns fast nästa sväng är långt bort');
+    expect($('nSpd').querySelector('b').textContent === '36' && $('nSpd').classList.contains('over'), 'farten är ' + $('nSpd').textContent + ' och över maxhastigheten: ' + $('nSpd').classList.contains('over'));
+    $('nEnd').click();
+    await until(() => on('v-res'), 'resultatvyn efter Avsluta');
+  });
+
   test('Träff: nästa träff syns på startsidan och Kör hit räknar rutten', async () => {
     const starts = new Date(Date.now() + 2 * 36e5).toISOString();
     await boot({}, { meetup_list: [{ id: 'm1', title: 'Fika vid macken', group_id: 'g1', group_name: 'Testgruppen', starts_at: starts, coming: 3, my_answer: null, god: false, lat: PLACE.lat, lng: PLACE.lng }],
@@ -227,6 +257,11 @@
     const l = legal();
     expect(l.kind === 'god' && l.t === 'God mode · vanlig bil' && l.s.includes('hastighetsgränserna'), 'raden är ' + JSON.stringify(l));
     expect(!$('rGod').hidden && $('rOpts').hidden, 'God mode-märket eller alternativen stämmer inte');
+    $('startNav').click();
+    await until(() => on('v-nav'), 'navigeringen');
+    expect($('nMax').hidden, 'skylten med fordonets maxhastighet syns i God mode');
+    w.__confirm = true; $('nEnd').click();
+    await until(() => on('v-res'), 'resultatvyn efter Avsluta');
   });
 
   async function run() {

@@ -181,10 +181,16 @@ h1{margin:6px 0 0;font-size:34px;font-weight:600;line-height:1.1}
 /* Instruktionen överst och varningarna under den, i en kolumn så att de aldrig täcker varandra */
 .nav-head{position:absolute;z-index:2;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .nav-head>*{pointer-events:auto}
-.nav-top{display:flex;gap:14px;align-items:center;padding:14px 16px;background:var(--panel2);border:1px solid var(--line);border-radius:16px}
-.man-ico{width:52px;height:52px;flex-shrink:0;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;color:var(--accent)}
-.man-dist{font-family:var(--cond);font-size:34px;font-weight:600;line-height:1}
-.man-text{font-size:16px;line-height:1.3;margin-top:4px;color:var(--text2)}
+.nav-card{border-radius:20px;overflow:hidden;background:var(--accent);color:var(--accent-ink);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.nav-top{display:flex;gap:14px;align-items:center;padding:14px 16px}
+.man-ico{width:60px;height:60px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:inherit}
+.man-ico svg{width:58px;height:58px;stroke-width:2.6}
+.man-dist{font-family:var(--cond);font-size:52px;font-weight:700;line-height:.95}
+.man-text{font-size:20px;font-weight:600;line-height:1.2;margin-top:4px;overflow-wrap:anywhere}
+.nav-then{display:flex;align-items:center;gap:10px;padding:9px 16px;background:rgba(0,0,0,.16);font-size:15px;font-weight:600}
+.nav-then .ic{display:flex;flex-shrink:0}
+.nav-then .ic svg{width:20px;height:20px}
+.nav-then .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav-banner{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:14px}
 .nav-bottom{position:absolute;z-index:2;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 28%);
   padding:40px 16px calc(env(safe-area-inset-bottom) + 14px)}
@@ -192,15 +198,18 @@ h1{margin:6px 0 0;font-size:34px;font-weight:600;line-height:1.1}
 .eta-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .eta{font-family:var(--cond);font-size:48px;font-weight:600;line-height:1}
 .eta-sub{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-top:4px}
-.left{font-size:16px;color:var(--text2);margin-top:6px}
-.spd{width:72px;height:72px;border-radius:999px;border:3px solid var(--line2);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
-.spd b{font-family:var(--cond);font-size:28px;font-weight:600;line-height:1}
+.left{font-size:16px;color:var(--text2);margin-top:4px}
+.spd-wrap{position:relative;flex-shrink:0;padding:8px 8px 0 0}
+.spd{width:78px;height:78px;border-radius:999px;border:4px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.spd b{font-family:var(--cond);font-size:32px;font-weight:700;line-height:1}
 .spd span{font-size:11px;color:var(--muted)}
 .spd.over{border-color:var(--err)}
 .spd.over b{color:var(--err)}
-.nav-btns{display:flex;gap:10px}
-.nav-btns .cta{height:48px;font-size:16px}
-.nav-btns .round{width:48px;height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.spd-sign{position:absolute;top:0;right:0;width:34px;height:34px;box-sizing:border-box;border-radius:999px;background:#fff;border:4px solid #e3262b;
+  display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:#111}
+.nav-btns{display:flex;gap:12px}
+.nav-btns .cta{height:56px;font-size:17px}
+.nav-btns .round{width:56px;height:56px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .me{width:22px;height:22px;border-radius:999px;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 30%,transparent)}
 
 /* ---------- Förare i närheten ---------- */
@@ -593,9 +602,13 @@ h1{font-family:inherit}
 <section class="view" id="v-nav" data-i18n-aria="navAria" aria-label="Navigering">
   <div class="nav-map" id="navMap"></div>
   <div class="nav-head">
-    <div class="nav-top">
-      <div class="man-ico" id="nIco"></div>
-      <div><div class="man-dist" id="nDist">–</div><div class="man-text" id="nText" aria-live="polite">–</div></div>
+    <!-- Nästa sväng i fordonets färg, stort nog att läsa med en blick. Sedan: svängen efter, när den kommer strax efter. -->
+    <div class="nav-card">
+      <div class="nav-top">
+        <div class="man-ico" id="nIco"></div>
+        <div><div class="man-dist" id="nDist">–</div><div class="man-text" id="nText" aria-live="polite">–</div></div>
+      </div>
+      <div class="nav-then" id="nThen" hidden><span data-i18n="then">Sedan</span><span class="ic" id="nThenIco" aria-hidden="true"></span><span class="tx" id="nThenTx"></span></div>
     </div>
     <div class="nav-banner" id="nBanner" hidden></div>
     <div class="nav-banner" id="nWake" hidden data-i18n="wakeWarn"></div>
@@ -606,11 +619,15 @@ h1{font-family:inherit}
       <div class="eta-row">
         <div>
           <div class="eta" id="nEta">--:--</div>
-          <div class="eta-sub" id="nEtaSub">Ankomst vid max 30 km/h</div>
           <div class="left" id="nLeft">–</div>
+          <div class="eta-sub" id="nEtaSub">Ankomst vid max 30 km/h</div>
         </div>
         <div class="nwx" id="nWx" hidden><span class="ic" id="nWxIc"></span><span class="tp" id="nWxTp"></span></div>
-        <div class="spd" id="nSpd"><b>–</b><span>km/h</span></div>
+        <!-- Farten just nu, med skylten för fordonets maxhastighet bredvid (inte i God mode) -->
+        <div class="spd-wrap">
+          <div class="spd" id="nSpd"><b>–</b><span>km/h</span></div>
+          <span class="spd-sign" id="nMax" aria-hidden="true">30</span>
+        </div>
       </div>
       <div class="nav-btns">
         <button class="round" id="nMute" aria-label="–" aria-pressed="false"></button>
@@ -735,7 +752,7 @@ h1{font-family:inherit}
       <button class="cta ghost" value="cancel" type="submit" data-i18n="cancel">Avbryt</button>
       <button class="cta" id="saveKey" value="save" type="submit" data-i18n="save">Spara</button>
     </div>
-    <p style="margin:14px 0 0;font-size:12px;color:var(--faint);text-align:center"><a href="integritet.html" target="_blank" rel="noopener" style="color:inherit" data-i18n="privacy">Så hanteras dina uppgifter</a><br>Slowlane · version 50</p>
+    <p style="margin:14px 0 0;font-size:12px;color:var(--faint);text-align:center"><a href="integritet.html" target="_blank" rel="noopener" style="color:inherit" data-i18n="privacy">Så hanteras dina uppgifter</a><br>Slowlane · version 51</p>
   </form>
 </dialog>
 
@@ -885,7 +902,7 @@ h1{font-family:inherit}
       legalOkSubMoped:'Kontrollerad mot motorväg, motortrafikled och mopedförbud i OpenStreetMap · följ alltid skyltarna',
       legalMoped:'Mopedprofil · undviker större vägar', legalMopedSub:'Följ alltid skyltarna, kartdata kan vara ofullständig.',
       legalBike:'Cykelprofil · cykelbanor där moped klass II får köra', legalBikeSub:'Skylten ”ej moped” gäller alltid, och kartdata kan vara ofullständig.',
-      km80:'{d} på 80-väg', no80:'ingen 80-väg', wxSum:'{a} nu, {b} framme'
+      km80:'{d} på 80-väg', no80:'ingen 80-väg', wxSum:'{a} nu, {b} framme', then:'Sedan'
     },
     en: {
       planAria:'Plan trip', where:'Where to?', settings:'Settings', speedAria:'Change max speed in settings', kmhMax:'km/h max',
@@ -966,7 +983,7 @@ h1{font-family:inherit}
       legalOkSubMoped:'Checked against motorways, expressways and moped bans in OpenStreetMap · always follow the signs',
       legalMoped:'Moped profile · avoids major roads', legalMopedSub:'Always follow the road signs, map data can be incomplete.',
       legalBike:'Bicycle profile · cycle paths where class II mopeds are allowed', legalBikeSub:'A “no mopeds” sign always applies, and map data can be incomplete.',
-      km80:'{d} on 80 roads', no80:'no 80 roads', wxSum:'{a} now, {b} on arrival'
+      km80:'{d} on 80 roads', no80:'no 80 roads', wxSum:'{a} now, {b} on arrival', then:'Then'
     }
   };
   let lang = store.get('lang', (navigator.language || 'sv').toLowerCase().startsWith('sv') ? 'sv' : 'en');
@@ -2235,6 +2252,7 @@ h1{font-family:inherit}
     renderRiders();
   }
 
+  const THEN_M = 400;   // Sedan visas när nästa sväng kommer inom så många meter efter den här
   function render(pos) {
     const n = N.path.length;
     const remM = Math.max(0, N.cum[n-1] - N.along);
@@ -2253,9 +2271,15 @@ h1{font-family:inherit}
       const key = next.begin_shape_index;
       if (toM < 260 && toM > 80 && !N.said[key + 'a']) { N.said[key + 'a'] = 1; speak(next.verbal_transition_alert_instruction || next.instruction); }
       if (toM <= 45 && !N.said[key + 'b']) { N.said[key + 'b'] = 1; speak(next.verbal_pre_transition_instruction || next.instruction); }
+      // Sedan: svängen efter den här, när den kommer strax efter (då hinner man inte läsa den efter svängen)
+      const then = N.mans[N.mans.indexOf(next) + 1];
+      const gap = then ? N.cum[Math.min(then.begin_shape_index || 0, n - 1)] - N.cum[Math.min(next.begin_shape_index || 0, n - 1)] : Infinity;
+      const showThen = !!then && gap <= THEN_M && !N.arrived;
+      $('nThen').hidden = !showThen;
+      if (showThen && $('nThenTx').textContent !== (then.instruction || '')) { $('nThenIco').innerHTML = svg(iconFor(then.type)); $('nThenTx').textContent = then.instruction || ''; }
     }
     navWeather(remS);
-    if (remM < 25 && !N.arrived) { N.arrived = true; $('nText').textContent = T('arrived'); $('nDist').textContent = ''; $('nIco').innerHTML = svg('dest'); speak(T('arrived')); }
+    if (remM < 25 && !N.arrived) { N.arrived = true; $('nText').textContent = T('arrived'); $('nDist').textContent = ''; $('nIco').innerHTML = svg('dest'); $('nThen').hidden = true; speak(T('arrived')); }
   }
 
   function navWeather(remS) {
@@ -2361,6 +2385,8 @@ h1{font-family:inherit}
     stopNav();   // en resa i taget: annars blir det två GPS-bevakningar och två röster
     N = buildNav(lastRoute.trip, lastRoute.path);
     $('nEtaSub').textContent = N.god ? T('godEta') : T('etaSub', { v: speed });
+    $('nMax').textContent = speed; $('nMax').hidden = N.god;   // i God mode gäller vägens hastighetsgräns
+    $('nThen').hidden = true; $('nThenTx').textContent = '';
     // instruktionen syns direkt, men avstånd och framsteg räknas först när GPS:en har en position
     $('nBanner').textContent = T('gpsWait'); $('nBanner').hidden = false;
     $('nMute').innerHTML = muted ? SPK_OFF : SPK_ON; $('nMute').setAttribute('aria-pressed', String(muted)); $('nMute').setAttribute('aria-label', muted ? T('muteOn') : T('muteOff'));
