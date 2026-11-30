@@ -264,6 +264,100 @@
     await until(() => on('v-res'), 'resultatvyn efter Avsluta');
   });
 
+  const tabBtn = id => d.querySelector(`#tabbar button[data-tab="${id}"]`);
+  const current = () => d.querySelector('#tabbar button[aria-current="page"]')?.dataset.tab;
+  const change = (id, value) => { const e = $(id); if (e.type === 'checkbox') e.checked = value; else e.value = value; e.dispatchEvent(new w.Event('change', { bubbles: true })); };
+  const saved = k => JSON.parse(localStorage.getItem('atp.' + k));
+
+  test('Flikar: Kör, Grupp och Jag byter vy, och flikraden syns bara på flikarna', async () => {
+    await boot();
+    expect(!$('tabbar').hidden && current() === 'v-plan', 'flikraden på startsidan: ' + current());
+    tabBtn('v-grp').click();
+    await until(() => on('v-grp') && current() === 'v-grp', 'Grupp');
+    await until(() => d.activeElement === d.querySelector('#v-grp h1'), 'fokus på rubriken i Grupp');
+    tabBtn('v-me').click();
+    await until(() => on('v-me') && current() === 'v-me', 'Jag');
+    expect($('meName').textContent === 'Testare' && $('meAv').textContent === 'T', 'Jag visar "' + $('meName').textContent + '"');
+    expect(d.querySelector('#v-me .ver').textContent.startsWith('Slowlane · version'), 'versionen saknas under Jag');
+    tabBtn('v-plan').click();
+    await until(() => on('v-plan'), 'Kör');
+    $('speedBox').click();
+    await until(() => on('v-me'), 'Jag från skylten');
+    tabBtn('v-plan').click();
+    await toResult();
+    expect($('tabbar').hidden, 'flikraden syns under rutten');
+  });
+
+  test('Tillbaka på telefonen: från en flik till Kör', async () => {
+    await boot();
+    tabBtn('v-me').click();
+    await until(() => on('v-me'), 'Jag');
+    await sleep(50);
+    w.history.back();
+    await until(() => on('v-plan'), 'Kör efter Tillbaka');
+  });
+
+  test('Jag: fordon, maxhastighet och språk gäller direkt', async () => {
+    await boot();
+    tabBtn('v-me').click();
+    await until(() => on('v-me'), 'Jag');
+    change('themeIn', 'moped1');
+    expect(d.documentElement.dataset.theme === 'moped1' && saved('theme') === 'moped1', 'temat byttes inte');
+    expect($('spVal').textContent === '45' && $('speedIn').value === '45' && saved('speed') === 45, 'maxhastigheten är ' + $('spVal').textContent);
+    change('speedIn', '50');
+    await until(() => $('ajabaja').open, 'Aja baja-rutan');
+    expect($('ajaTitle').textContent === 'Full gas – men inte mer!', 'rubriken är "' + $('ajaTitle').textContent + '"');
+    expect(saved('speed') === 50, 'den högre farten gällde inte medan rutan visades');
+    $('ajaOk').click();
+    expect(!$('ajabaja').open && saved('speed') === 45 && $('spVal').textContent === '45' && $('speedIn').value === '45', 'Okej satte inte 45 km/h');
+    change('langIn', 'en');
+    expect(saved('lang') === 'en' && tabBtn('v-grp').textContent.trim() === 'Group' && d.querySelector('#v-grp h1').textContent === 'Group', 'språket byttes inte: ' + tabBtn('v-grp').textContent.trim());
+  });
+
+  test('Jag: smeknamn och Visa min position följer reglerna', async () => {
+    await boot({ nick: '' });
+    tabBtn('v-me').click();
+    await until(() => on('v-me'), 'Jag');
+    change('visIn', true);
+    expect(!$('visIn').checked && !saved('visible') && $('visMsg').textContent.includes('smeknamn'), 'gick att synas utan smeknamn');
+    change('nickIn', 'Al');
+    expect(saved('nick') === '' && $('visMsg').textContent.includes('3–16'), 'ett för kort smeknamn sparades');
+    change('nickIn', '  Lillen  ');
+    expect(saved('nick') === 'Lillen' && $('nickIn').value === 'Lillen' && $('meName').textContent === 'Lillen' && !$('visMsg').textContent, 'smeknamnet sparades inte');
+    change('visIn', true);
+    expect(saved('visible') === true && $('visTab').checked, 'Visa min position sparades inte');
+    change('nickIn', '');
+    expect(saved('nick') === 'Lillen', 'smeknamnet togs bort fast man syns');
+  });
+
+  test('Grupp: alla träffar, grupperna, Visa min position och kartan med förare', async () => {
+    const starts = new Date(Date.now() + 2 * 36e5).toISOString();
+    await boot({}, {
+      meetup_list: [
+        { id: 'm1', title: 'Fika vid macken', group_id: 'g1', group_name: 'Testgruppen', starts_at: starts, coming: 3, my_answer: null, god: false, lat: PLACE.lat, lng: PLACE.lng },
+        { id: 'm2', title: 'Tur till sjön', group_id: 'g1', group_name: 'Testgruppen', starts_at: starts, coming: 5, my_answer: false, god: false, lat: PLACE.lat, lng: PLACE.lng }],
+      group_list: [{ id: 'g1', name: 'Testgruppen', members: 4, is_owner: true, code: 'ABCD12' }] });
+    await until(() => $('meetCards').querySelectorAll('.meet-card').length === 1, 'en träff på startsidan (den andra har man tackat nej till)');
+    tabBtn('v-grp').click();
+    await until(() => on('v-grp') && $('tabMeets').querySelectorAll('.meet-card').length === 2, 'båda träffarna under Grupp');
+    await until(() => $('grpList').textContent.includes('Testgruppen'), 'gruppen');
+    expect(!$('meetNewTab').hidden, 'Skapa träff saknas under Grupp');
+    expect($('visTabSub').textContent.includes('Ingen ser'), 'texten när man inte syns: "' + $('visTabSub').textContent + '"');
+    change('visTab', true);
+    expect(saved('visible') === true && $('visTabSub').textContent.includes('Testare'), 'Visa min position under Grupp: "' + $('visTabSub').textContent + '"');
+    $('nearBtn').click();
+    await until(() => on('v-near'), 'kartan med förare');
+    $('nearBack').click();
+    await until(() => on('v-grp'), 'tillbaka till Grupp');
+  });
+
+  test('Inbjudningslänk: Grupp öppnas med Gå med och koden ifylld', async () => {
+    await boot();
+    w.location.hash = '#g=ABCD12';
+    await until(() => on('v-grp') && $('grp').open && $('grpIn').value === 'ABCD12', 'Gå med med koden');
+    $('grpClose').click();
+  });
+
   async function run() {
     let fails = 0;
     for (const [i, t] of tests.entries()) {

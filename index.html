@@ -97,6 +97,47 @@ h1{margin:6px 0 0;font-size:34px;font-weight:600;line-height:1.1}
 .rec .s{font-size:13px;color:var(--muted)}
 /* Beräkna rutt syns när det finns ett mål: under beräkningen visar den stegen, och Avbryt finns under */
 #v-plan:has(#to:placeholder-shown) .dock{display:none}
+
+/* ---------- Flikarna Kör, Grupp och Jag ---------- */
+.tabbar{position:fixed;z-index:4;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  padding:4px 8px calc(env(safe-area-inset-bottom) + 4px);background:var(--panel2);border-top:1px solid var(--line)}
+.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border:0;background:transparent;
+  color:var(--muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.tabbar button[aria-current="page"]{color:var(--accent)}
+/* Startsidan och Beräkna rutt ovanför flikraden */
+#v-plan .plan-inner{padding-bottom:calc(env(safe-area-inset-bottom) + 164px)}
+#v-plan .dock{bottom:calc(env(safe-area-inset-bottom) + 62px);padding-bottom:12px}
+.page{display:flex;flex-direction:column;gap:16px;padding:calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 96px)}
+.page h1{margin:0;font-family:var(--display);font-size:40px;font-weight:600;line-height:1;overflow-wrap:anywhere}
+:root[data-theme="moped1"] .page h1,:root[data-theme="moped2"] .page h1{font-weight:400}
+.page .msg:empty{display:none}
+.set-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.set-card>*+*{border-top:1px solid var(--line)}
+.set-card .toggle{background:transparent}
+.set-field{padding:12px 16px}
+.set-field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.set-help{margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}
+.set-msg{margin:0;padding:8px 16px}
+.set-row{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:0 16px;border:0;background:transparent;color:var(--text);
+  font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.set-row>svg{color:var(--muted);flex-shrink:0}
+.set-row .chev{color:var(--faint)}
+.set-row .tx{flex:1;min-width:0}
+.set-row .m{display:block;font-size:16px;font-weight:500}
+.set-row .s{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.tab-meets{display:flex;flex-direction:column;gap:10px}
+.tab-meets .meet-card{flex:none}
+.tab-meets p,.grps p{margin:0;font-size:14px;color:var(--muted)}
+.sec-hd>span{display:flex;gap:4px}
+.me-head{display:flex;align-items:center;gap:14px}
+.avatar{width:64px;height:64px;flex-shrink:0;border-radius:999px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;
+  font-family:var(--cond);font-size:30px;font-weight:700;text-transform:uppercase}
+.me-head .tx{min-width:0}
+.me-head .who{margin:4px 0 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.acct-out{display:flex;justify-content:center;gap:16px;margin:0}
+.lnk-btn.quiet{color:var(--text2)}
+.lnk-btn.danger{color:var(--err)}
+.ver{margin:0;text-align:center;font-size:12px;color:var(--faint)}
 .search{position:fixed;left:0;right:0;top:0;height:100%;z-index:60;background:var(--bg);display:flex;flex-direction:column;max-width:480px;margin:0 auto;will-change:transform}
 .search[hidden]{display:none}
 .s-head{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 12px 12px;border-bottom:1px solid var(--line);flex-shrink:0}
@@ -275,7 +316,7 @@ dialog .toggle .t2{font-size:13px;line-height:1.4;margin-top:2px}
 .meet-card .hd b{font-size:16px;font-weight:600;overflow-wrap:anywhere}
 .meet-card .hd small{font-size:13px;color:var(--muted)}
 /* id:t så att fordonstemanas bredare bokstavsavstånd inte gäller här */
-#meetCards .mc-go{flex:0 0 auto;width:auto;height:44px;padding:0 16px;border-radius:999px;font-size:15px;letter-spacing:.5px;white-space:nowrap}
+#meetCards .mc-go,#tabMeets .mc-go{flex:0 0 auto;width:auto;height:44px;padding:0 16px;border-radius:999px;font-size:15px;letter-spacing:.5px;white-space:nowrap}
 .meet-mk{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .meet-mk i{font-style:normal;font-size:22px;line-height:1}
 .meet-mk b{font-size:12px;font-weight:600;line-height:1.3;color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:1px 6px;white-space:nowrap}
@@ -306,8 +347,8 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 dialog:focus,dialog:focus-visible{outline:none}
 dialog h2{margin:0 0 8px;font-size:22px;font-weight:600}
 dialog p{margin:0 0 14px;font-size:14px;line-height:1.45;color:var(--muted)}
-dialog .key{width:100%;height:48px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);padding:0 12px;font-size:16px}
-dialog select.key{appearance:none;-webkit-appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239a9ea6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
+dialog .key,.page .key{width:100%;height:48px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);padding:0 12px;font-size:16px}
+dialog select.key,.page select.key{appearance:none;-webkit-appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239a9ea6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
 dialog{max-height:90vh;overflow-y:auto}
 dialog .row{display:flex;gap:10px;margin-top:14px}
 dialog .row .cta{height:48px;font-size:16px}
@@ -469,10 +510,7 @@ h1{font-family:inherit}
         <div class="kicker">Slowlane</div>
         <button class="chip live-chip" id="liveChip" type="button" hidden><i aria-hidden="true"></i><span id="liveTx"></span></button>
       </div>
-      <button type="button" class="sign" id="speedBox" data-i18n-aria="speedAria" aria-label="Ändra maxhastighet i inställningar"><b id="spVal">30</b></button>
-      <button class="icon-btn" id="openSettings" data-i18n-aria="settings" aria-label="Inställningar">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-      </button>
+      <button type="button" class="sign" id="speedBox" data-i18n-aria="speedAria" aria-label="Byt fordon och maxhastighet under Jag"><b id="spVal">30</b></button>
     </div>
 
     <div class="spacer"></div>
@@ -656,6 +694,117 @@ h1{font-family:inherit}
   </div>
 </section>
 
+<!-- ===== Grupp: synlighet, förare nära, träffar och grupper ===== -->
+<section class="view tab-view" id="v-grp" data-i18n-aria="tabGroup" aria-label="Grupp">
+  <div class="page">
+    <h1 data-i18n="tabGroup">Grupp</h1>
+    <p class="msg" id="grpTabMsg" role="alert"></p>
+    <div class="set-card">
+      <label class="toggle">
+        <span><span class="t1" data-i18n="visLbl">Visa min position</span><span class="t2" id="visTabSub"></span></span>
+        <span class="switch"><input type="checkbox" id="visTab"><span></span></span>
+      </label>
+      <button type="button" class="set-row" id="nearBtn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>
+        <span class="tx"><span class="m" data-i18n="nearAria">Förare nära dig</span><span class="s" id="nearTx"></span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+    <div class="sec">
+      <div class="sec-hd"><h2 data-i18n="meetHd">Träffar</h2><button class="lnk-btn" id="meetNewTab" type="button" hidden data-i18n="meetNewBtn">Skapa träff</button></div>
+      <div class="tab-meets" id="tabMeets"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-hd"><h2 data-i18n="grpHd">Grupper</h2><span><button type="button" class="lnk-btn" id="grpNewBtn" data-i18n="grpNew">Skapa grupp</button><button type="button" class="lnk-btn" id="grpJoinBtn" data-i18n="grpJoin">Gå med</button></span></div>
+      <div class="grps" id="grpList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Jag: fordon, synlighet, appen och kontot. Ändringar gäller direkt. ===== -->
+<section class="view tab-view" id="v-me" data-i18n-aria="tabMe" aria-label="Jag">
+  <div class="page">
+    <div class="me-head">
+      <span class="avatar" id="meAv" aria-hidden="true">?</span>
+      <div class="tx"><h1 id="meName">Jag</h1><p class="who" id="acctWho" hidden></p></div>
+    </div>
+    <p class="msg" id="acctMsg" role="alert"></p>
+
+    <div class="sec">
+      <div class="sec-hd"><h2 data-i18n="secVehicle">Fordon</h2></div>
+      <div class="set-card">
+        <div class="set-field">
+          <label for="themeIn" data-i18n="themeLbl">Fordon och tema</label>
+          <select class="key" id="themeIn"><option value="epa">EPA/A-traktor</option><option value="moped2">Moped klass II</option><option value="moped1">Moped klass I</option><option value="mopedbil">Mopedbil</option></select>
+          <p class="set-help" id="profHelp"></p>
+        </div>
+        <div class="set-field">
+          <label for="speedIn" data-i18n="speedLbl">Fordonets maxhastighet</label>
+          <select class="key" id="speedIn"><option value="10">10 km/h</option><option value="15">15 km/h</option><option value="20">20 km/h</option><option value="25">25 km/h</option><option value="30">30 km/h</option><option value="35">35 km/h</option><option value="40">40 km/h</option><option value="45">45 km/h</option><option value="50">50 km/h</option><option value="55">55 km/h</option><option value="60">60 km/h</option><option value="65">65 km/h</option><option value="70">70 km/h</option><option value="75">75 km/h</option><option value="80">80 km/h</option><option value="85">85 km/h</option><option value="90">90 km/h</option></select>
+          <p class="set-help" id="speedHelp">Används för ruttval, restid och ankomsttid under navigeringen. A-traktor: 30 km/h.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec" id="visBox" hidden>
+      <div class="sec-hd"><h2 data-i18n="secVis">Synlighet</h2></div>
+      <div class="set-card">
+        <div class="set-field">
+          <label for="nickIn" data-i18n="nickLbl">Smeknamn</label>
+          <input class="key" id="nickIn" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-i18n-ph="nickPh" placeholder="Syns för andra förare">
+        </div>
+        <label class="toggle">
+          <span><span class="t1" data-i18n="visLbl">Visa min position</span><span class="t2" data-i18n="visSub">Andra förare ser ditt smeknamn och var du är medan Slowlane är öppen. Du ser dem bara när du själv syns.</span></span>
+          <span class="switch"><input type="checkbox" id="visIn"><span></span></span>
+        </label>
+        <p class="msg set-msg" id="visMsg" role="alert"></p>
+        <div class="set-field">
+          <label for="scopeIn" data-i18n="scopeLbl">Vem ser dig</label>
+          <select class="key" id="scopeIn"><option value="all" data-i18n="scopeAll">Alla inom 30 km</option><option value="groups" data-i18n="scopeGrp">Bara mina grupper</option></select>
+          <p class="set-help" data-i18n="scopeHelp">Dina grupper ser dig i hela Sverige, oavsett val.</p>
+        </div>
+        <label class="toggle">
+          <span><span class="t1" data-i18n="pushLbl">Notiser om nya träffar</span><span class="t2" id="pushSub" data-i18n="pushSub">Du får en notis när någon i dina grupper skapar en träff.</span></span>
+          <span class="switch"><input type="checkbox" id="pushIn"><span></span></span>
+        </label>
+        <p class="msg set-msg" id="pushMsg" role="alert"></p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-hd"><h2 data-i18n="secApp">Appen</h2></div>
+      <div class="set-card">
+        <div class="set-field">
+          <label for="langIn" data-i18n="langLbl">Språk</label>
+          <select class="key" id="langIn"><option value="sv">Svenska</option><option value="en">English</option></select>
+        </div>
+        <a class="set-row" href="integritet.html" target="_blank" rel="noopener">
+          <span class="tx"><span class="m" data-i18n="privacy">Så hanteras dina uppgifter</span></span>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+        </a>
+      </div>
+    </div>
+
+    <p class="acct-out" id="acctOut" hidden><button type="button" class="lnk-btn quiet" id="signOut" data-i18n="signOut">Logga ut</button><button type="button" class="lnk-btn danger" id="delAcct" data-i18n="delAcct">Radera mitt konto</button></p>
+    <p class="ver">Slowlane · version 52</p>
+  </div>
+</section>
+
+<nav class="tabbar" id="tabbar" data-i18n-aria="tabsAria" aria-label="Huvudmeny">
+  <button type="button" data-tab="v-plan" aria-current="page">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"></path></svg>
+    <span data-i18n="tabDrive">Kör</span>
+  </button>
+  <button type="button" data-tab="v-grp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+    <span data-i18n="tabGroup">Grupp</span>
+  </button>
+  <button type="button" data-tab="v-me">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    <span data-i18n="tabMe">Jag</span>
+  </button>
+</nav>
+
 <dialog id="ajabaja" aria-labelledby="ajaTitle">
   <div class="lights" aria-hidden="true"></div>
   <div class="emo" id="ajaEmo" aria-hidden="true">☝️</div>
@@ -674,7 +823,7 @@ h1{font-family:inherit}
   <div class="wel-step" data-step="1">
     <div class="kicker" data-i18n="welHi">Välkommen till Slowlane</div>
     <h2 id="welTitle" tabindex="-1" autofocus style="outline:none;margin-top:4px" data-i18n="welTitle">Vad kör du?</h2>
-    <p data-i18n="welSub">Fordonet styr hastigheten och vilka vägar rutten får använda. Du kan ändra det i inställningarna.</p>
+    <p data-i18n="welSub">Fordonet styr hastigheten och vilka vägar rutten får använda. Du kan ändra det under Jag.</p>
     <div class="veh" id="welList"></div>
   </div>
   <div class="wel-step" data-step="2" hidden>
@@ -707,53 +856,9 @@ h1{font-family:inherit}
       <span class="switch"><input type="checkbox" id="welPush"><span></span></span>
     </label>
     <p class="msg" id="welMsg3" role="alert" style="margin:8px 0 0"></p>
-    <p style="margin:12px 0 0" data-i18n="welLater">Allt går att ändra i inställningarna.</p>
+    <p style="margin:12px 0 0" data-i18n="welLater">Allt går att ändra under Jag.</p>
     <button type="button" class="cta" id="welGo" style="margin-top:16px" data-i18n="welGo">Kom igång</button>
   </div>
-</dialog>
-
-<dialog id="settings">
-  <form method="dialog" id="setForm">
-    <h2 tabindex="-1" autofocus style="outline:none" data-i18n="settings">Inställningar</h2>
-    <label for="langIn" style="display:block;font-size:14px;color:var(--muted);margin:12px 0 6px" data-i18n="langLbl">Språk</label>
-    <select class="key" id="langIn"><option value="sv">Svenska</option><option value="en">English</option></select>
-    <label for="themeIn" style="display:block;font-size:14px;color:var(--muted);margin:12px 0 6px" data-i18n="themeLbl">Fordon</label>
-    <select class="key" id="themeIn"><option value="epa">EPA/A-traktor</option><option value="moped2">Moped klass II</option><option value="moped1">Moped klass I</option><option value="mopedbil">Mopedbil</option></select>
-    <p style="margin:6px 0 0" id="profHelp"></p>
-    <label for="speedIn" style="display:block;font-size:14px;color:var(--muted);margin:12px 0 6px" data-i18n="speedLbl">Fordonets maxhastighet</label>
-    <select class="key" id="speedIn"><option value="10">10 km/h</option><option value="15">15 km/h</option><option value="20">20 km/h</option><option value="25">25 km/h</option><option value="30">30 km/h</option><option value="35">35 km/h</option><option value="40">40 km/h</option><option value="45">45 km/h</option><option value="50">50 km/h</option><option value="55">55 km/h</option><option value="60">60 km/h</option><option value="65">65 km/h</option><option value="70">70 km/h</option><option value="75">75 km/h</option><option value="80">80 km/h</option><option value="85">85 km/h</option><option value="90">90 km/h</option></select>
-    <p style="margin:6px 0 18px" id="speedHelp">Används för ruttval, restid och ankomsttid under navigeringen. A-traktor: 30 km/h.</p>
-    <div class="acct">
-      <p class="who" id="acctWho" hidden></p>
-      <p class="msg" id="acctMsg" role="alert" style="margin-top:6px"></p>
-      <p id="acctOut" hidden><button type="button" class="lnk" id="signOut" data-i18n="signOut">Logga ut</button> · <button type="button" class="lnk danger" id="delAcct" data-i18n="delAcct">Radera mitt konto</button></p>
-    </div>
-    <div id="visBox" hidden>
-    <label for="nickIn" style="display:block;font-size:14px;color:var(--muted);margin:0 0 6px" data-i18n="nickLbl">Smeknamn</label>
-    <input class="key" id="nickIn" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-ph="nickPh" placeholder="Syns för andra förare">
-    <label class="toggle">
-      <span><span class="t1" data-i18n="visLbl">Visa min position</span><span class="t2" data-i18n="visSub">Andra förare ser ditt smeknamn och var du är medan Slowlane är öppen. Du ser dem bara när du själv syns.</span></span>
-      <span class="switch"><input type="checkbox" id="visIn"><span></span></span>
-    </label>
-    <p class="msg" id="visMsg" role="alert" style="margin:6px 0 0"></p>
-    <label for="scopeIn" style="display:block;font-size:14px;color:var(--muted);margin:12px 0 6px" data-i18n="scopeLbl">Vem ser dig</label>
-    <select class="key" id="scopeIn"><option value="all" data-i18n="scopeAll">Alla inom 30 km</option><option value="groups" data-i18n="scopeGrp">Bara mina grupper</option></select>
-    <p style="margin:6px 0 0" data-i18n="scopeHelp">Dina grupper ser dig i hela Sverige, oavsett val.</p>
-    <p style="font-size:14px;color:var(--muted);margin:18px 0 6px" data-i18n="grpHd">Grupper</p>
-    <div class="grps" id="grpList"></div>
-    <div class="row"><button type="button" class="cta ghost" id="grpNewBtn" data-i18n="grpNew">Skapa grupp</button><button type="button" class="cta ghost" id="grpJoinBtn" data-i18n="grpJoin">Gå med</button></div>
-    <label class="toggle">
-      <span><span class="t1" data-i18n="pushLbl">Notiser om nya träffar</span><span class="t2" id="pushSub" data-i18n="pushSub">Du får en notis när någon i dina grupper skapar en träff.</span></span>
-      <span class="switch"><input type="checkbox" id="pushIn"><span></span></span>
-    </label>
-    <p class="msg" id="pushMsg" role="alert" style="margin:6px 0 0"></p>
-    </div>
-    <div class="row">
-      <button class="cta ghost" value="cancel" type="submit" data-i18n="cancel">Avbryt</button>
-      <button class="cta" id="saveKey" value="save" type="submit" data-i18n="save">Spara</button>
-    </div>
-    <p style="margin:14px 0 0;font-size:12px;color:var(--faint);text-align:center"><a href="integritet.html" target="_blank" rel="noopener" style="color:inherit" data-i18n="privacy">Så hanteras dina uppgifter</a><br>Slowlane · version 51</p>
-  </form>
 </dialog>
 
 <dialog id="grp" aria-labelledby="grpTitle">
@@ -824,7 +929,7 @@ h1{font-family:inherit}
   // ---------- Språk ----------
   const STR = {
     sv: {
-      planAria:'Planera resa', where:'Vart ska du?', settings:'Inställningar', speedAria:'Ändra maxhastighet i inställningar', kmhMax:'km/h max',
+      planAria:'Planera resa', where:'Vart ska du?', settings:'Inställningar', speedAria:'Byt fordon och maxhastighet under Jag', kmhMax:'km/h max',
       suggAria:'Sökförslag', clear:'Rensa', recentHd:'Senaste', resultsHd:'Förslag', noHits:'Inga träffar. Prova en gatuadress eller ett ortnamn.', searching:'Söker…', typeMore:'Skriv minst tre tecken för att söka.', from:'Från', to:'Till', addrPh:'Adress eller plats', myPos:'Min position', safetyHd:'Vägtyper längs rutten', whyHd:'Varför den här rutten?', wOk:'Rutten följer vägen en bil skulle ta och kontrollerades mot motorväg och motortrafikled i OpenStreetMap. Inga sådana vägar på rutten. Restiden är räknad med fordonets maxhastighet.', wOkMoped:'Rutten följer vägen en bil skulle ta och kontrollerades mot motorväg, motortrafikled och vägar där moped är förbjuden i OpenStreetMap. Inga sådana vägar på rutten. Restiden är räknad med fordonets maxhastighet.', wRejMoped:'Den snabbaste vägen med bilprofil ({t}, {d}) går {m} på väg där moped är förbjuden enligt OpenStreetMap{n}, och avvisades. Den visas streckad på kartan, den förbjudna delen i rött.', wRejHintMoped:'Får moped köra där i verkligheten är vägen felmärkt i OpenStreetMap och kan rättas där.', wOkSlower:'Bilvägen ({t}) var laglig men användes inte.', wRej:'Den snabbaste vägen med bilprofil ({t}, {d}) går {m} på väg som i OpenStreetMap är märkt som motorväg eller motortrafikled{n}, och avvisades. Den visas streckad på kartan, den förbjudna delen i rött.', wRejHint:'Har vägen inte gröna skyltar i verkligheten är den felmärkt i OpenStreetMap och kan rättas där.', wRerouted:'En laglig variant med bilprofil hittades ({t}).', wSlow:'Kontrollen av den snabbare vägen tog för lång tid, så mopedprofilen användes. Den är alltid laglig men undviker alla större vägar.', wFailed:'Kontrollen mot OpenStreetMap kunde inte görasjust nu, så mopedprofilen användes. Den undviker alla större vägar.', wNoRoute:'Ingen rutt med bilprofil hittades, så mopedprofilen användes.', wBike:'Moped klass II räknas med cykelprofil, där cykelbanor är tillåtna.', wChosenAuto:'Vald rutt: bilprofil, kontrollerad.', wChosenScooter:'Vald rutt: mopedprofil.', wSafe:'Säkrast är valt: rutten med minst sträcka på snabba vägar.', legendRej:'avvisad rutt', wTech:'Tekniskt', wSrc:'Källa för gröna vägar', legendForbid:'märkt motorväg/motortrafikled', legendForbidMoped:'förbjuden för moped', ferryWarn:'Rutten innehåller {n} färja/färjor, kontrollera tider och att fordonet får åka med.', tooLong:'Rutten är för lång för analys av vägtyper.', segSafe:'Cykelbana och lugna vägar (≤50)', segCalm:'Lugna vägar (≤50)', segMid:'60–70-vägar', segHigh:'80-vägar och snabbare', segUnk:'Okänd hastighet', bSafe:'Lugn', bMid:'Blandad', bHigh:'Mycket snabba vägar', optSafe:'Säkrast', optFast:'Snabbast', optSame:'Ingen säkrare väg hittades', lessHigh:'{d} mindre 80-väg', cycleKm:'varav {d} cykelbana', warnBike:'Rutten använder cykelbanor där moped klass II får köra. Skylten ”ej moped” gäller alltid, och kartdata kan vara ofullständig.',
       calc:'Beräkna rutt', calcing:'Beräknar', calcPos:'Hämtar position', calcRoutes:'Söker vägar', calcCheck:'Kontrollerar motorvägar', calcSafety:'Väger säkerhet', resAria:'Rutt och restid', back:'Tillbaka',
       dist:'Sträcka', arrival:'Ankomst', startNav:'Starta navigering', attr:'Rutt: Valhalla via Stadia Maps · Kartdata', navAria:'Navigering',
@@ -853,8 +958,8 @@ h1{font-family:inherit}
       nickNeed:'Skriv ett smeknamn på 3–16 tecken för att kunna synas.', nearAria:'Förare nära dig',
       liveOn:'Du syns', liveWait:'väntar på position…', liveGeo:'appen får inte använda din position', liveFail:'ingen kontakt med servern',
       liveNone:'inga andra inom 30 km', liveOne:'1 förare inom 30 km', liveCount:'{n} förare inom 30 km',
-      liveOffTx:'Du syns inte. Logga in med Google och slå på Visa min position i inställningarna.', liveSign:'logga in med Google igen',
-      signedAs:'Inloggad som {e}', signOut:'Logga ut', delAcct:'Radera mitt konto', signNeed:'Logga in med Google ovan för att kunna synas.',
+      liveOffTx:'Du syns inte. Slå på Visa min position under Grupp.', liveSign:'logga in med Google igen',
+      signedAs:'Inloggad som {e}', signOut:'Logga ut', delAcct:'Radera mitt konto', signNeed:'Logga in med Google för att kunna synas.',
       signFail:'Inloggningen misslyckades. Försök igen.', signOff:'Inloggning med Google är inte påslagen än.',
       delAsk:'Radera ditt konto? Din position, dina blockeringar, grupperna du skapat och kopplingen till ditt Google-konto tas bort direkt. Det går inte att ångra.',
       scopeLbl:'Vem ser dig', scopeAll:'Alla inom 30 km', scopeGrp:'Bara mina grupper', scopeHelp:'Dina grupper ser dig i hela Sverige, oavsett val.',
@@ -890,22 +995,25 @@ h1{font-family:inherit}
       pickMap:'Välj på kartan', pickSub:'Sätt en kartnål dit du ska', pickAria:'Välj mål på kartan',
       pickHint:'Tryck på kartan där du vill åka. Dra nålen för att flytta den.', pickUse:'Välj som mål', pinLabel:'📍 Kartnål',
       pickSubFrom:'Sätt en kartnål där du startar', pickHintFrom:'Tryck på kartan där du startar. Dra nålen för att flytta den.', pickUseFrom:'Välj som start',
-      welTitle:'Vad kör du?', welSub:'Fordonet styr hastigheten och vilka vägar rutten får använda. Du kan ändra det i inställningarna.',
+      welTitle:'Vad kör du?', welSub:'Fordonet styr hastigheten och vilka vägar rutten får använda. Du kan ändra det under Jag.',
       welHi:'Välkommen till Slowlane', welAcct:'Skapa ditt konto', welAcctSub:'Slowlane används med ett Google-konto. Då kan du:',
       welB1:'Se kompisarna i dina grupper', welB2:'Skapa och svara på träffar', welB3:'Få notis när någon skapar en träff',
       welPriv:'Andra ser bara ditt smeknamn, aldrig din e-post.', welBack:'‹ Byt fordon', welRetry:'Försök igen',
       welGisFail:'Inloggningen gick inte att visa. Kontrollera att du är uppkopplad.',
-      welMe:'Vad ska andra se?', welLater:'Allt går att ändra i inställningarna.', welGo:'Kom igång', welNickNeed:'Välj ett smeknamn på 3–16 tecken.',
+      welMe:'Vad ska andra se?', welLater:'Allt går att ändra under Jag.', welGo:'Kom igång', welNickNeed:'Välj ett smeknamn på 3–16 tecken.',
       welMax:'max {v} km/h', welBike:'cykelbana', endAsk:'Avsluta navigeringen?',
       toPh:'Sök adress eller plats', fromLbl:'Startar från', change:'Ändra', changeFrom:'Ändra var du startar', meetNow:'nu',
       legalOk:'Laglig väg för {v}', legalOkSub:'Kontrollerad mot motorväg och motortrafikled i OpenStreetMap · följ alltid skyltarna',
       legalOkSubMoped:'Kontrollerad mot motorväg, motortrafikled och mopedförbud i OpenStreetMap · följ alltid skyltarna',
       legalMoped:'Mopedprofil · undviker större vägar', legalMopedSub:'Följ alltid skyltarna, kartdata kan vara ofullständig.',
       legalBike:'Cykelprofil · cykelbanor där moped klass II får köra', legalBikeSub:'Skylten ”ej moped” gäller alltid, och kartdata kan vara ofullständig.',
-      km80:'{d} på 80-väg', no80:'ingen 80-väg', wxSum:'{a} nu, {b} framme', then:'Sedan'
+      km80:'{d} på 80-väg', no80:'ingen 80-väg', wxSum:'{a} nu, {b} framme', then:'Sedan',
+      tabDrive:'Kör', tabGroup:'Grupp', tabMe:'Jag', tabsAria:'Huvudmeny', secVehicle:'Fordon', secVis:'Synlighet', secApp:'Appen',
+      visTabNick:'Välj ett smeknamn under Jag för att kunna synas.', visTabOn:'Alla inom 30 km ser ditt smeknamn {n}. Dina grupper ser dig i hela Sverige.',
+      visTabOnGrp:'Dina grupper ser ditt smeknamn {n}, i hela Sverige.', visTabOff:'Ingen ser var du är, och du ser inte andra förare.'
     },
     en: {
-      planAria:'Plan trip', where:'Where to?', settings:'Settings', speedAria:'Change max speed in settings', kmhMax:'km/h max',
+      planAria:'Plan trip', where:'Where to?', settings:'Settings', speedAria:'Change vehicle and max speed under Me', kmhMax:'km/h max',
       suggAria:'Suggestions', clear:'Clear', recentHd:'Recent', resultsHd:'Suggestions', noHits:'No matches. Try a street address or a town name.', searching:'Searching…', typeMore:'Type at least three characters to search.', from:'From', to:'To', addrPh:'Address or place', myPos:'My location', safetyHd:'Road types along the route', whyHd:'Why this route?', wOk:'The route follows the road a car would take and was checked against motorways and expressways in OpenStreetMap. No such roads on the route. Travel time is calculated at your vehicle’s max speed.', wOkMoped:'The route follows the road a car would take and was checked against motorways, expressways and roads closed to mopeds in OpenStreetMap. No such roads on the route. Travel time is calculated at your vehicle’s max speed.', wRejMoped:'The fastest car-profile road ({t}, {d}) runs {m} on a road closed to mopeds in OpenStreetMap{n}, and was rejected. It is shown dashed on the map, the forbidden part in red.', wRejHintMoped:'If mopeds are allowed there in reality, the road is mis-tagged in OpenStreetMap and can be fixed there.', wOkSlower:'The car route ({t}) was legal but not used.', wRej:'The fastest car-profile road ({t}, {d}) runs {m} on a road tagged as motorway or expressway in OpenStreetMap{n}, and was rejected. It is shown dashed on the map, the forbidden part in red.', wRejHint:'If that road has no green signs in reality, it is mis-tagged in OpenStreetMap and can be fixed there.', wRerouted:'A legal car-profile variant was found ({t}).', wSlow:'Checking the faster route took too long, so the moped profile was used. It is always legal but avoids all larger roads.', wFailed:'The OpenStreetMap check could not be done right now, so the moped profile was used. It avoids all larger roads.', wNoRoute:'No car-profile route was found, so the moped profile was used.', wBike:'Class II mopeds are routed with a bicycle profile, where cycle paths are allowed.', wChosenAuto:'Chosen route: car profile, checked.', wChosenScooter:'Chosen route: moped profile.', wSafe:'Safest is selected: the route with the least distance on fast roads.', legendRej:'rejected route', wTech:'Technical', wSrc:'Source for green roads', legendForbid:'tagged motorway/expressway', legendForbidMoped:'closed to mopeds', ferryWarn:'The route includes {n} ferry crossing(s); check times and that your vehicle is allowed on board.', tooLong:'The route is too long for road type analysis.', segSafe:'Cycle paths and calm roads (≤50)', segCalm:'Calm roads (≤50)', segMid:'60–70 roads', segHigh:'80 roads and faster', segUnk:'Unknown speed', bSafe:'Calm', bMid:'Mixed', bHigh:'Very fast roads', optSafe:'Safest', optFast:'Fastest', optSame:'No safer route found', lessHigh:'{d} less on 80 roads', cycleKm:'of which {d} cycle path', warnBike:'The route uses cycle paths where class II mopeds are allowed. A “no mopeds” sign always applies, and map data can be incomplete.',
       calc:'Calculate route', calcing:'Calculating', calcPos:'Getting your location', calcRoutes:'Finding roads', calcCheck:'Checking motorways', calcSafety:'Weighing safety', resAria:'Route and travel time', back:'Back',
       dist:'Distance', arrival:'Arrival', startNav:'Start navigation', attr:'Route: Valhalla via Stadia Maps · Map data', navAria:'Navigation',
@@ -934,8 +1042,8 @@ h1{font-family:inherit}
       nickNeed:'Enter a nickname of 3–16 characters to be visible.', nearAria:'Riders near you',
       liveOn:'You’re visible', liveWait:'waiting for location…', liveGeo:'the app isn’t allowed to use your location', liveFail:'no connection to the server',
       liveNone:'no one else within 30 km', liveOne:'1 rider within 30 km', liveCount:'{n} riders within 30 km',
-      liveOffTx:'You’re not visible. Sign in with Google and turn on Show my position in settings.', liveSign:'sign in with Google again',
-      signedAs:'Signed in as {e}', signOut:'Sign out', delAcct:'Delete my account', signNeed:'Sign in with Google above to be visible.',
+      liveOffTx:'You’re not visible. Turn on Show my position under Group.', liveSign:'sign in with Google again',
+      signedAs:'Signed in as {e}', signOut:'Sign out', delAcct:'Delete my account', signNeed:'Sign in with Google to be visible.',
       signFail:'Sign-in failed. Try again.', signOff:'Google sign-in isn’t switched on yet.',
       delAsk:'Delete your account? Your position, your blocks, the groups you created and the link to your Google account are removed right away. This can’t be undone.',
       scopeLbl:'Who sees you', scopeAll:'Everyone within 30 km', scopeGrp:'Only my groups', scopeHelp:'Your groups see you anywhere in Sweden either way.',
@@ -971,19 +1079,22 @@ h1{font-family:inherit}
       pickMap:'Choose on map', pickSub:'Drop a pin where you’re going', pickAria:'Choose destination on map',
       pickHint:'Tap the map where you want to go. Drag the pin to move it.', pickUse:'Set as destination', pinLabel:'📍 Map pin',
       pickSubFrom:'Drop a pin where you start', pickHintFrom:'Tap the map where you start. Drag the pin to move it.', pickUseFrom:'Set as start',
-      welTitle:'What do you ride?', welSub:'Your vehicle sets the speed and which roads the route may use. You can change it in settings.',
+      welTitle:'What do you ride?', welSub:'Your vehicle sets the speed and which roads the route may use. You can change it under Me.',
       welHi:'Welcome to Slowlane', welAcct:'Create your account', welAcctSub:'Slowlane is used with a Google account. Then you can:',
       welB1:'See your friends in your groups', welB2:'Create and answer meetups', welB3:'Get notified when someone creates a meetup',
       welPriv:'Others only see your nickname, never your email.', welBack:'‹ Change vehicle', welRetry:'Try again',
       welGisFail:'Couldn’t show the sign-in. Check that you’re online.',
-      welMe:'What should others see?', welLater:'You can change all of this in settings.', welGo:'Get started', welNickNeed:'Choose a nickname of 3–16 characters.',
+      welMe:'What should others see?', welLater:'You can change all of this under Me.', welGo:'Get started', welNickNeed:'Choose a nickname of 3–16 characters.',
       welMax:'max {v} km/h', welBike:'cycle paths', endAsk:'End navigation?',
       toPh:'Search address or place', fromLbl:'Starting from', change:'Change', changeFrom:'Change where you start', meetNow:'now',
       legalOk:'Legal route for {v}', legalOkSub:'Checked against motorways and expressways in OpenStreetMap · always follow the signs',
       legalOkSubMoped:'Checked against motorways, expressways and moped bans in OpenStreetMap · always follow the signs',
       legalMoped:'Moped profile · avoids major roads', legalMopedSub:'Always follow the road signs, map data can be incomplete.',
       legalBike:'Bicycle profile · cycle paths where class II mopeds are allowed', legalBikeSub:'A “no mopeds” sign always applies, and map data can be incomplete.',
-      km80:'{d} on 80 roads', no80:'no 80 roads', wxSum:'{a} now, {b} on arrival', then:'Then'
+      km80:'{d} on 80 roads', no80:'no 80 roads', wxSum:'{a} now, {b} on arrival', then:'Then',
+      tabDrive:'Drive', tabGroup:'Group', tabMe:'Me', tabsAria:'Main menu', secVehicle:'Vehicle', secVis:'Visibility', secApp:'The app',
+      visTabNick:'Choose a nickname under Me to be visible.', visTabOn:'Everyone within 30 km sees your nickname {n}. Your groups see you anywhere in Sweden.',
+      visTabOnGrp:'Your groups see your nickname {n}, anywhere in Sweden.', visTabOff:'No one sees where you are, and you don’t see other riders.'
     }
   };
   let lang = store.get('lang', (navigator.language || 'sv').toLowerCase().startsWith('sv') ? 'sv' : 'en');
@@ -1018,10 +1129,7 @@ h1{font-family:inherit}
   // ---------- Speed ----------
   function renderSpeed() { $('spVal').textContent = speed; $('profMax').textContent = T('welMax', { v: speed }); $('rSub').textContent = T('atSpeed', { v: speed }); }
   renderSpeed();
-  $('speedBox').onclick = () => $('openSettings').click();
 
-
-  // ---------- Settings / key ----------
   // ---------- Teman ----------
   const THEMES = {
     epa:       { name: () => T('pEpa'),   about: () => T('hEpa'),   hero: 'epa-hero.webp',       fog: 'epa-fog.webp', def: 30, limit: 30, color: '#000000', emo: '☝️',
@@ -1075,33 +1183,64 @@ h1{font-family:inherit}
   }
   let ajaPrev = 30;
   const getStadia = () => ''; // Stadia använder domänbehörighet
-  $('openSettings').onclick = () => { $('speedIn').value = String(speed); $('langIn').value = lang; $('themeIn').value = theme; $('profHelp').textContent = TH().about(); ajaPrev = speed; $('nickIn').value = store.get('nick', ''); $('visIn').checked = store.get('visible', false); $('scopeIn').value = store.get('scope', 'all') === 'groups' ? 'groups' : 'all'; $('visMsg').textContent = ''; $('acctMsg').textContent = ''; $('pushMsg').textContent = ''; $('settings').showModal(); renderAccount(); if (document.activeElement && document.activeElement.tagName === 'SELECT') document.activeElement.blur(); };
-  $('setForm').addEventListener('submit', e => {
-    if (e.submitter && e.submitter.value === 'save') {
-      const nick = $('nickIn').value.trim().replace(/\s+/g, ' ');
-      if ($('visIn').checked && !signedIn()) { e.preventDefault(); $('visIn').checked = false; $('visMsg').textContent = T('signNeed'); return; }
-      if ($('visIn').checked && !validNick(nick)) { e.preventDefault(); $('visMsg').textContent = T('nickNeed'); $('nickIn').focus(); return; }
-      store.set('nick', nick); store.set('visible', $('visIn').checked); store.set('scope', $('scopeIn').value === 'groups' ? 'groups' : 'all');
-      speed = parseInt($('speedIn').value, 10) || 30; store.set('speed', speed);
-      lang = $('langIn').value === 'en' ? 'en' : 'sv'; store.set('lang', lang);
-      const nt = THEMES[$('themeIn').value] ? $('themeIn').value : 'epa';
-      if (nt !== theme) { theme = nt; store.set('theme', theme); applyTheme(); loadNowWeather(); }
-      applyLang();
-      liveSync(); renderRiders(); renderMeets(); pushSync();
-    }
+  $('speedBox').onclick = () => showTab('v-me');
+
+  // ---------- Jag: ändringar gäller direkt, utan Spara ----------
+  // Fälten visar det som gäller när fliken öppnas
+  function fillMe() {
+    $('speedIn').value = String(speed); $('langIn').value = lang; $('themeIn').value = theme; $('profHelp').textContent = TH().about(); ajaPrev = speed;
+    $('nickIn').value = store.get('nick', ''); $('visIn').checked = store.get('visible', false);
+    $('scopeIn').value = store.get('scope', 'all') === 'groups' ? 'groups' : 'all';
+    $('visMsg').textContent = ''; $('acctMsg').textContent = ''; $('pushMsg').textContent = '';
+    renderMeHead(); renderAccount();
+  }
+  function renderMeHead() {
+    const n = store.get('nick', '');
+    $('meName').textContent = n || T('tabMe');
+    $('meAv').textContent = (n || '?').charAt(0);
+  }
+  function setSpeed(v) { speed = v; ajaPrev = v; store.set('speed', v); $('speedIn').value = String(v); renderSpeed(); }
+  // Nytt fordon: temat och fordonets standardhastighet på en gång
+  $('themeIn').addEventListener('change', () => {
+    const k = $('themeIn').value, t = THEMES[k]; if (!t) return;
+    theme = k; store.set('theme', k); setSpeed(t.def);
+    applyTheme(); loadNowWeather(); renderRiders();
   });
-  $('visIn').addEventListener('change', () => {
-    if ($('visIn').checked && !signedIn()) { $('visIn').checked = false; $('visMsg').textContent = T('signNeed'); }
-    else $('visMsg').textContent = '';
+  // Över fordonets gräns frågar Aja baja en gång. Okej sätter gränsen, annars gäller den högre farten.
+  $('speedIn').addEventListener('change', () => {
+    const v = parseInt($('speedIn').value, 10) || 30, was = ajaPrev, lim = TH().limit;
+    setSpeed(v);
+    if (v > lim && was <= lim) showLimitDialog(theme);
+  });
+  $('langIn').addEventListener('change', () => {
+    lang = $('langIn').value === 'en' ? 'en' : 'sv'; store.set('lang', lang);
+    applyLang(); renderRecent(); renderMeets(); renderGroups(); renderRiders(); renderAccount(); renderMeHead(); loadNowWeather(); pushSync();
+  });
+  // Smeknamnet sparas när man lämnar fältet: 3–16 tecken, och det får bara tas bort när man inte syns
+  $('nickIn').addEventListener('change', () => {
+    const nick = $('nickIn').value.trim().replace(/\s+/g, ' ');
+    $('visMsg').textContent = '';
+    if ((nick && !validNick(nick)) || (!nick && store.get('visible', false))) { $('visMsg').textContent = T('nickNeed'); return; }
+    store.set('nick', nick); $('nickIn').value = nick;
+    renderMeHead(); loadGroups(); liveSync(); renderRiders();
+  });
+  $('nickIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('nickIn').blur(); } });
+  // Visa min position finns här och under Grupp, med samma regler: inloggad och ett giltigt smeknamn
+  function setVisible(on, msg) {
+    msg.textContent = '';
+    if (on && !signedIn()) { msg.textContent = T('signNeed'); on = false; }
+    else if (on && !validNick(store.get('nick', ''))) { msg.textContent = T(msg === $('visMsg') ? 'nickNeed' : 'visTabNick'); on = false; }
+    store.set('visible', on); $('visIn').checked = on; $('visTab').checked = on;
+    liveSync(); renderRiders();
+  }
+  $('visIn').addEventListener('change', () => setVisible($('visIn').checked, $('visMsg')));
+  $('visTab').addEventListener('change', () => setVisible($('visTab').checked, $('grpTabMsg')));
+  $('scopeIn').addEventListener('change', () => {
+    store.set('scope', $('scopeIn').value === 'groups' ? 'groups' : 'all');
+    LIVE.sent = 0; livePing(); renderRiders();   // syns för rätt förare direkt, inte först vid nästa position
   });
 
   // ---------- Aja baja ----------
-  $('speedIn').addEventListener('change', () => {
-    const v = parseInt($('speedIn').value, 10);
-    const lim = THEMES[$('themeIn').value || theme].limit;
-    if (v > lim && ajaPrev <= lim) { showLimitDialog($('themeIn').value || theme); }
-    ajaPrev = v;
-  });
   function showLimitDialog(tk) {
     const t = THEMES[tk];
     $('ajaEmo').textContent = t.emo; $('ajaTitle').textContent = t.title(); $('ajaText').textContent = t.text();
@@ -1109,13 +1248,7 @@ h1{font-family:inherit}
     $('ajabaja').dataset.limit = t.limit;
     $('ajabaja').showModal();
   }
-  // Byte av tema i inställningarna sätter fordonets standardhastighet direkt
-  $('themeIn').addEventListener('change', () => {
-    const t = THEMES[$('themeIn').value]; if (!t) return;
-    $('speedIn').value = String(t.def); ajaPrev = t.def;
-    $('speedHelp').textContent = t.help(); $('profHelp').textContent = t.about();
-  });
-  $('ajaOk').onclick = () => { const l = $('ajabaja').dataset.limit || '30'; $('speedIn').value = l; ajaPrev = +l; $('ajabaja').close(); };
+  $('ajaOk').onclick = () => { setSpeed(+($('ajabaja').dataset.limit || 30)); $('ajabaja').close(); };
   $('ajaKeep').onclick = () => $('ajabaja').close();
   $('ajabaja').addEventListener('cancel', e => { e.preventDefault(); $('ajaOk').click(); });
 
@@ -2497,7 +2630,7 @@ h1{font-family:inherit}
       gisNonce = raw;
     })().catch(e => { gisReady = null; throw e; }));
   }
-  // Kontot i inställningarna. Utan konto visas välkomstrutan i stället (se gate).
+  // Kontot under Jag. Utan konto visas välkomstrutan i stället (se gate).
   function renderAccount() {
     const on = signedIn();
     $('acctWho').hidden = !on; $('acctOut').hidden = !on; $('visBox').hidden = !on;
@@ -2530,13 +2663,12 @@ h1{font-family:inherit}
   // Utloggad, raderad eller ogiltig session: tillbaka till inloggningen i välkomstrutan
   function signedOut() {
     signOutLater = false;
-    dropSession(); store.set('visible', false); $('visIn').checked = false;
+    dropSession(); store.set('visible', false); $('visIn').checked = false; $('visTab').checked = false;
     liveStop(); GOD = false;
     GROUPS = []; renderMeetNew(); if ($('grp').open) $('grp').close();
     MEETS = []; renderMeets(); if ($('meet').open) $('meet').close();
     try { google.accounts.id.disableAutoSelect(); } catch {}
-    renderAccount();
-    if ($('settings').open) $('settings').close();
+    renderAccount(); renderRiders();
     gate();
   }
   $('signOut').onclick = () => {
@@ -2570,7 +2702,7 @@ h1{font-family:inherit}
   function grpMsg(text, ok) { $('grpMsg').textContent = text; $('grpMsg').classList.toggle('ok', !!ok); }
   const el = (tag, props) => Object.assign(document.createElement(tag), props);
 
-  // Hämtas vid start och när inställningarna öppnas. Bara det senaste svaret gäller, och vid
+  // Hämtas vid start och när Grupp eller Jag visas. Bara det senaste svaret gäller, och vid
   // nätfel ligger de grupper kvar som redan fanns (annars försvinner Skapa träff).
   let grpSeq = 0;
   async function loadGroups() {
@@ -2687,9 +2819,9 @@ h1{font-family:inherit}
   }
   function pendingJoin() {
     const c = store.get('joinCode', '');
-    if (!c || $('welcome').open) return;
-    if (!$('settings').open) $('openSettings').click();
-    if (!signedIn()) { $('acctMsg').textContent = T('grpSignFirst'); return; }
+    if (!c || $('welcome').open || N) return;   // under en resa väntar inbjudan (koden ligger kvar)
+    showTab('v-grp');
+    if (!signedIn()) { $('grpTabMsg').textContent = T('grpSignFirst'); return; }
     store.set('joinCode', '');
     grpShow('join', null, c);
   }
@@ -2725,6 +2857,8 @@ h1{font-family:inherit}
     box.replaceChildren(...shown.map(meetCard));
     box.scrollLeft = x;   // uppdateras varje minut, då ska man inte hoppa tillbaka till första kortet
     syncMeetSec();
+    // Under Grupp syns alla träffar, även de man har svarat Kommer inte på
+    $('tabMeets').replaceChildren(...(MEETS.length ? MEETS.map(meetCard) : [el('p', { textContent: T('meetNone') })]));
     if ($('grp').open && grpMode === 'view') renderGroupMeets();
     if (nearMap) syncMeets();
   }
@@ -2806,7 +2940,7 @@ h1{font-family:inherit}
   $('meetName').addEventListener('input', () => { if (meetDraft) meetDraft.name = $('meetName').value; });
   $('meetWhen').addEventListener('input', () => { if (meetDraft) meetDraft.when = $('meetWhen').value; });
   $('meetPick').onclick = () => {
-    ['meet', 'grp', 'settings'].forEach(id => { if ($(id).open) $(id).close(); });
+    ['meet', 'grp'].forEach(id => { if ($(id).open) $(id).close(); });
     openPick('meet');
   };
   $('meetOk').onclick = async () => {
@@ -2824,7 +2958,8 @@ h1{font-family:inherit}
     loadMeets();
   };
   // Skapa träff på startsidan: syns för den som är inloggad och med i minst en grupp
-  function renderMeetNew() { $('meetNewBtn').hidden = !(signedIn() && GROUPS && GROUPS.length); syncMeetSec(); }
+  function renderMeetNew() { $('meetNewBtn').hidden = $('meetNewTab').hidden = !(signedIn() && GROUPS && GROUPS.length); syncMeetSec(); }
+  $('meetNewTab').onclick = () => $('meetNewBtn').click();
   $('meetNewBtn').onclick = () => {
     if (!GROUPS || !GROUPS.length) return;
     meetNew(GROUPS.find(g => g.id === store.get('meetGroup', '')) || GROUPS[0]);
@@ -2871,10 +3006,9 @@ h1{font-family:inherit}
   };
   $('meetDrive').onclick = () => driveMeet(meetCur);
   function driveMeet(m) {
-    ['meet', 'grp', 'settings'].forEach(id => { if ($(id).open) $(id).close(); });
+    ['meet', 'grp'].forEach(id => { if ($(id).open) $(id).close(); });
     stopNav();   // pågår en resa avslutas den, så att den gamla inte fortsätter i bakgrunden
-    ['v-near', 'v-res', 'v-pick', 'v-nav'].forEach(id => $(id).classList.remove('on')); $('v-plan').classList.add('on');
-    if (FX.kind) fxStart(FX.kind);
+    showTab('v-plan');
     // God mode följer med målet: väljer man ett annat mål gäller fordonets vanliga inställningar igen
     dest = { loc: { lat: m.lat, lng: m.lng }, label: '🏁 ' + m.title, short: m.title, meet: true, god: !!m.god }; $('to').value = dest.label;
     // alltid från där jag är nu
@@ -2918,7 +3052,7 @@ h1{font-family:inherit}
     const j = sub.toJSON();
     await supaRpc('push_save', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_lang: lang });
   }
-  // Samma reglage finns i inställningarna och i välkomstrutans sista steg: [reglage, text, meddelande]
+  // Samma reglage finns under Jag och i välkomstrutans sista steg: [reglage, text, meddelande]
   const PUSH_UI = [['pushIn', 'pushSub', 'pushMsg'], ['welPush', 'welPushSub', 'welMsg3']];
   function renderPush() {
     const able = pushAble(), denied = able && Notification.permission === 'denied';
@@ -3042,6 +3176,11 @@ h1{font-family:inherit}
     // bara när texten ändras, annars läser skärmläsaren upp samma sak vid varje uppdatering
     const near = LIVE.on ? on + ' · ' + liveStatus() : T('liveOffTx');
     if ($('nearInfo').textContent !== near) $('nearInfo').textContent = near;
+    // Grupp: reglaget, vem som ser en, och raden om förare nära
+    const vis = store.get('visible', false);
+    $('visTab').checked = vis;
+    $('visTabSub').textContent = vis ? T(onlyGroups() ? 'visTabOnGrp' : 'visTabOn', { n: store.get('nick', '') }) : T('visTabOff');
+    $('nearTx').textContent = LIVE.on ? liveStatus() : T('liveOffTx');
     if (!window.maplibregl) return;
     [rmap, nmap, nearMap].forEach(m => { if (m) syncRiders(m); });
     if (nearMap && LIVE.pos) {
@@ -3097,8 +3236,11 @@ h1{font-family:inherit}
     renderRiders();
   }
 
+  // Kartan med förare öppnas från startsidan eller Grupp, och Tillbaka går dit man kom ifrån
+  let nearFrom = 'v-plan';
   async function openNear() {
-    $('v-plan').classList.remove('on'); $('v-near').classList.add('on');
+    nearFrom = tabView() || 'v-plan';
+    $(nearFrom).classList.remove('on'); $('v-near').classList.add('on');
     renderRiders();
     try { await loadMapLibre(); } catch { $('nearInfo').textContent = T('mapFail'); return; }
     const c = LIVE.pos || lastPos;
@@ -3125,14 +3267,15 @@ h1{font-family:inherit}
     renderRiders();
   }
   $('liveChip').onclick = openNear;
+  $('nearBtn').onclick = openNear;
   $('nearBack').onclick = () => {
     if (riderPop) riderPop.remove();
-    $('v-near').classList.remove('on'); $('v-plan').classList.add('on');
-    if (FX.kind) fxStart(FX.kind);
+    $('v-near').classList.remove('on'); $(nearFrom).classList.add('on');
+    if (nearFrom === 'v-plan' && FX.kind) fxStart(FX.kind);
   };
 
   // ---------- Mål med kartnål ----------
-  let pickMap = null, pickPin = null, pickField = 'to';
+  let pickMap = null, pickPin = null, pickField = 'to', pickFrom = 'v-plan';
   function placePin(ll) {
     if (!pickPin) pickPin = new maplibregl.Marker({ color: cssVar('--accent'), draggable: true }).setLngLat(ll).addTo(pickMap);
     else pickPin.setLngLat(ll);
@@ -3143,7 +3286,9 @@ h1{font-family:inherit}
     const from = field === 'from', meet = field === 'meet', place = meet ? meetDraft : from ? origin : dest;
     $('pickHint').textContent = T(meet ? 'pickHintMeet' : from ? 'pickHintFrom' : 'pickHint');
     $('pickUse').textContent = T(meet ? 'pickUseMeet' : from ? 'pickUseFrom' : 'pickUse');
-    $('v-plan').classList.remove('on'); $('v-pick').classList.add('on');
+    // en träffplats kan väljas från Grupp, ett mål alltid från startsidan
+    pickFrom = tabView() || 'v-plan';
+    $(pickFrom).classList.remove('on'); $('v-pick').classList.add('on');
     try { await loadMapLibre(); } catch { $('pickHint').textContent = T('mapFail'); return; }
     const had = place && (place.pin || meet) ? place.loc : null;
     const c = had || LIVE.pos || (origin && (origin.coords || origin.loc)) || lastPos;
@@ -3165,8 +3310,8 @@ h1{font-family:inherit}
     $('pickUse').disabled = !pickPin;
   }
   function closePick() {
-    $('v-pick').classList.remove('on'); $('v-plan').classList.add('on');
-    if (FX.kind) fxStart(FX.kind);
+    $('v-pick').classList.remove('on'); $(pickFrom).classList.add('on');
+    if (pickFrom === 'v-plan' && FX.kind) fxStart(FX.kind);
     if (pickField === 'meet') meetShowNew();   // tillbaka till träffen man höll på med
   }
   $('pickBack').onclick = closePick;
@@ -3223,10 +3368,32 @@ h1{font-family:inherit}
   $('goCancel').onclick = () => { if (!calc) return; calc.stop.abort(); calcDone(); setMsg(''); $('go').focus(); };
   $('back').onclick = () => { $('v-res').classList.remove('on'); $('v-plan').classList.add('on'); if (FX.kind) fxStart(FX.kind); };
 
+  // ---------- Flikarna Kör, Grupp och Jag ----------
+  const TABS = ['v-plan', 'v-grp', 'v-me'];
+  function tabView() { return TABS.find(id => $(id).classList.contains('on')); }
+  function showTab(id) {
+    if (!S.hidden) closeSearch(false);
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
+    window.scrollTo(0, 0);
+    if (id === 'v-plan' && FX.kind) fxStart(FX.kind);
+    if (id === 'v-grp') { loadGroups(); loadMeets(); renderRiders(); }
+    if (id === 'v-me') fillMe();
+  }
+  document.querySelectorAll('#tabbar button').forEach(b => { b.onclick = () => showTab(b.dataset.tab); });
+  // Flikraden syns bara på flikarna (inte under rutten, navigeringen eller kartorna), med den valda markerad
+  function syncTabs() {
+    const cur = tabView();
+    $('tabbar').hidden = !cur;
+    document.querySelectorAll('#tabbar button').forEach(b => { if (b.dataset.tab === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  }
+  const tabObs = new MutationObserver(syncTabs);
+  document.querySelectorAll('.view').forEach(v => tabObs.observe(v, { attributes: true, attributeFilter: ['class'] }));
+  syncTabs();
+
   // ---------- Fokus mellan vyerna ----------
   // När en vy visas flyttas fokus till dess rubrik, så att skärmläsaren börjar där och tangentbordet
   // inte står kvar på en knapp i vyn som just gömdes. Inte om fokus redan är i vyn eller i en öppen ruta.
-  const VIEW_FOCUS = { 'v-plan': '#v-plan h1', 'v-res': '#rName', 'v-nav': '#nText', 'v-pick': '#pickHint', 'v-near': '#nearInfo' };
+  const VIEW_FOCUS = { 'v-plan': '#v-plan h1', 'v-res': '#rName', 'v-nav': '#nText', 'v-pick': '#pickHint', 'v-near': '#nearInfo', 'v-grp': '#v-grp h1', 'v-me': '#meName' };
   Object.entries(VIEW_FOCUS).forEach(([id, sel]) => new MutationObserver(() => {
     const v = $(id), a = document.activeElement;
     if (!v.classList.contains('on') || (a && a !== document.body && (v.contains(a) || a.closest('dialog[open]')))) return;
@@ -3239,7 +3406,7 @@ h1{font-family:inherit}
   // Utanför startsidan finns en extra historikpost, så att Tillbaka backar ett steg i appen
   // i stället för att stänga den. Tillbaka till startsidan via appens egna knappar tar bort posten.
   let guard = false, skipPop = false;
-  const screen = () => !S.hidden ? 'search' : ['v-nav', 'v-res', 'v-near', 'v-pick'].find(id => $(id).classList.contains('on')) || 'plan';
+  const screen = () => !S.hidden ? 'search' : ['v-nav', 'v-res', 'v-near', 'v-pick', 'v-grp', 'v-me'].find(id => $(id).classList.contains('on')) || 'plan';
   function syncBack() {
     const deep = screen() !== 'plan';
     if (deep && !guard) { history.pushState({ slowlane: 1 }, ''); guard = true; }
@@ -3252,6 +3419,7 @@ h1{font-family:inherit}
     else if (s === 'v-near') $('nearBack').click();
     else if (s === 'v-res') $('back').click();
     else if (s === 'v-nav' && confirm(T('endAsk'))) endNav();   // ett råkat tryck ska inte avbryta resan
+    else if (s === 'v-grp' || s === 'v-me') showTab('v-plan');   // Tillbaka från en flik går till Kör
   }
   window.addEventListener('popstate', () => {
     if (skipPop) { skipPop = false; return; }
