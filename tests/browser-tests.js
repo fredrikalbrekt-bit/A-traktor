@@ -150,6 +150,34 @@
     const l = legal();
     expect(l.kind === 'moped' && l.t === 'Mopedprofil · undviker större vägar', 'raden är ' + JSON.stringify(l));
     expect(!l.s.includes('Kontrollerad'), 'under raden står "' + l.s + '"');
+    // bilprofilen svarar inte, så mopedrutten kan inte heller köras om med bil: vägtyperna är okända
+    const safe = $('rOpts').querySelector('.opt');
+    expect(safe.disabled && safe.querySelector('.o3').textContent === 'Vägtyperna gick inte att jämföra' && $('rSafety').hidden,
+      'Säkrast säger "' + safe.querySelector('.o3').textContent + '"');
+  });
+
+  test('Rutt: vägtyperna kommer från bilens fart, och Säkrast väljer mopedrutten med mindre 80-väg', async () => {
+    await boot(); fakeSearch();
+    // bilvägen är rak och går i 90 km/h. Moped- och cykelrutten svänger av via en punkt vid sidan,
+    // och när appen kör om den med bilprofil går den i 40 km/h.
+    const A = [w.__geo.lat, w.__geo.lng], B = [PLACE.lat, PLACE.lng], M = [(A[0] + B[0]) / 2 + 0.002, (A[1] + B[1]) / 2 - 0.004];
+    const side = [...w.__line(A, M), ...w.__line(M, B).slice(1)];
+    const probes = [];
+    w.__route = body => {
+      if (body.costing !== 'auto') return w.__json(w.__trip(side, 30));
+      if (body.locations.length > 2) { probes.push(body.locations); return w.__json(w.__trip(side, 40)); }
+      return w.__json(w.__trip(w.__line(A, B), 90));
+    };
+    await chooseTo();
+    await until(() => on('v-res'), 'resultatvyn');
+    expect(probes.length === 1 && probes[0].slice(1, -1).every(p => p.type === 'through' && p.heading != null), 'mopedrutten kördes inte om med bilprofil: ' + JSON.stringify(probes));
+    const [safe, fast] = $('rOpts').querySelectorAll('.opt');
+    expect(fast.getAttribute('aria-pressed') === 'true' && fast.querySelector('.o3').textContent.endsWith('på 80-väg'), 'Snabbast säger "' + fast.textContent + '"');
+    expect(!safe.disabled && safe.querySelector('.o3').textContent === 'ingen 80-väg', 'Säkrast säger "' + safe.textContent + '"');
+    expect(!$('rSafety').hidden && $('rLegend').textContent.includes('80-vägar och snabbare'), 'vägtyperna för bilvägen: "' + $('rLegend').textContent + '"');
+    safe.click();   // knapparna ritas om
+    expect($('rOpts').querySelector('.opt').getAttribute('aria-pressed') === 'true' && $('rLegend').textContent.includes('Lugna vägar') && !$('rLegend').textContent.includes('80-vägar'),
+      'vägtyperna för Säkrast: "' + $('rLegend').textContent + '"');
   });
 
   test('Rutt: moped klass I kontrolleras också mot mopedförbud', async () => {

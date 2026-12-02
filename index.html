@@ -806,7 +806,7 @@ h1{font-family:inherit}
     </div>
 
     <p class="acct-out" id="acctOut" hidden><button type="button" class="lnk-btn quiet" id="signOut" data-i18n="signOut">Logga ut</button><button type="button" class="lnk-btn danger" id="delAcct" data-i18n="delAcct">Radera mitt konto</button></p>
-    <p class="ver">Slowlane · version 53</p>
+    <p class="ver">Slowlane · version 54</p>
   </div>
 </section>
 
@@ -950,7 +950,7 @@ h1{font-family:inherit}
   const STR = {
     sv: {
       planAria:'Planera resa', where:'Vart ska du?', settings:'Inställningar', speedAria:'Byt fordon och maxhastighet under Jag', kmhMax:'km/h max',
-      suggAria:'Sökförslag', clear:'Rensa', recentHd:'Senaste', resultsHd:'Förslag', noHits:'Inga träffar. Prova en gatuadress eller ett ortnamn.', searching:'Söker…', typeMore:'Skriv minst tre tecken för att söka.', from:'Från', to:'Till', addrPh:'Adress eller plats', myPos:'Min position', safetyHd:'Vägtyper längs rutten', whyHd:'Varför den här rutten?', wOk:'Rutten följer vägen en bil skulle ta och kontrollerades mot motorväg och motortrafikled i OpenStreetMap. Inga sådana vägar på rutten. Restiden är räknad med fordonets maxhastighet.', wOkMoped:'Rutten följer vägen en bil skulle ta och kontrollerades mot motorväg, motortrafikled och vägar där moped är förbjuden i OpenStreetMap. Inga sådana vägar på rutten. Restiden är räknad med fordonets maxhastighet.', wRejMoped:'Den snabbaste vägen med bilprofil ({t}, {d}) går {m} på väg där moped är förbjuden enligt OpenStreetMap{n}, och avvisades. Den visas streckad på kartan, den förbjudna delen i rött.', wRejHintMoped:'Får moped köra där i verkligheten är vägen felmärkt i OpenStreetMap och kan rättas där.', wOkSlower:'Bilvägen ({t}) var laglig men användes inte.', wRej:'Den snabbaste vägen med bilprofil ({t}, {d}) går {m} på väg som i OpenStreetMap är märkt som motorväg eller motortrafikled{n}, och avvisades. Den visas streckad på kartan, den förbjudna delen i rött.', wRejHint:'Har vägen inte gröna skyltar i verkligheten är den felmärkt i OpenStreetMap och kan rättas där.', wRerouted:'En laglig variant med bilprofil hittades ({t}).', wSlow:'Kontrollen av den snabbare vägen tog för lång tid, så mopedprofilen användes. Den är alltid laglig men undviker alla större vägar.', wFailed:'Kontrollen mot OpenStreetMap kunde inte görasjust nu, så mopedprofilen användes. Den undviker alla större vägar.', wNoRoute:'Ingen rutt med bilprofil hittades, så mopedprofilen användes.', wBike:'Moped klass II räknas med cykelprofil, där cykelbanor är tillåtna.', wChosenAuto:'Vald rutt: bilprofil, kontrollerad.', wChosenScooter:'Vald rutt: mopedprofil.', wSafe:'Säkrast är valt: rutten med minst sträcka på snabba vägar.', legendRej:'avvisad rutt', wTech:'Tekniskt', wSrc:'Källa för gröna vägar', legendForbid:'märkt motorväg/motortrafikled', legendForbidMoped:'förbjuden för moped', ferryWarn:'Rutten innehåller {n} färja/färjor, kontrollera tider och att fordonet får åka med.', tooLong:'Rutten är för lång för analys av vägtyper.', segSafe:'Cykelbana och lugna vägar (≤50)', segCalm:'Lugna vägar (≤50)', segMid:'60–70-vägar', segHigh:'80-vägar och snabbare', segUnk:'Okänd hastighet', bSafe:'Lugn', bMid:'Blandad', bHigh:'Mycket snabba vägar', optSafe:'Säkrast', optFast:'Snabbast', optSame:'Ingen säkrare väg hittades', lessHigh:'{d} mindre 80-väg', cycleKm:'varav {d} cykelbana', warnBike:'Rutten använder cykelbanor där moped klass II får köra. Skylten ”ej moped” gäller alltid, och kartdata kan vara ofullständig.',
+      suggAria:'Sökförslag', clear:'Rensa', recentHd:'Senaste', resultsHd:'Förslag', noHits:'Inga träffar. Prova en gatuadress eller ett ortnamn.', searching:'Söker…', typeMore:'Skriv minst tre tecken för att söka.', from:'Från', to:'Till', addrPh:'Adress eller plats', myPos:'Min position', safetyHd:'Vägtyper längs rutten', whyHd:'Varför den här rutten?', wOk:'Rutten följer vägen en bil skulle ta och kontrollerades mot motorväg och motortrafikled i OpenStreetMap. Inga sådana vägar på rutten. Restiden är räknad med fordonets maxhastighet.', wOkMoped:'Rutten följer vägen en bil skulle ta och kontrollerades mot motorväg, motortrafikled och vägar där moped är förbjuden i OpenStreetMap. Inga sådana vägar på rutten. Restiden är räknad med fordonets maxhastighet.', wRejMoped:'Den snabbaste vägen med bilprofil ({t}, {d}) går {m} på väg där moped är förbjuden enligt OpenStreetMap{n}, och avvisades. Den visas streckad på kartan, den förbjudna delen i rött.', wRejHintMoped:'Får moped köra där i verkligheten är vägen felmärkt i OpenStreetMap och kan rättas där.', wOkSlower:'Bilvägen ({t}) var laglig men användes inte.', wRej:'Den snabbaste vägen med bilprofil ({t}, {d}) går {m} på väg som i OpenStreetMap är märkt som motorväg eller motortrafikled{n}, och avvisades. Den visas streckad på kartan, den förbjudna delen i rött.', wRejHint:'Har vägen inte gröna skyltar i verkligheten är den felmärkt i OpenStreetMap och kan rättas där.', wRerouted:'En laglig variant med bilprofil hittades ({t}).', wSlow:'Kontrollen av den snabbare vägen tog för lång tid, så mopedprofilen användes. Den är alltid laglig men undviker alla större vägar.', wFailed:'Kontrollen mot OpenStreetMap kunde inte görasjust nu, så mopedprofilen användes. Den undviker alla större vägar.', wNoRoute:'Ingen rutt med bilprofil hittades, så mopedprofilen användes.', wBike:'Moped klass II räknas med cykelprofil, där cykelbanor är tillåtna.', wChosenAuto:'Vald rutt: bilprofil, kontrollerad.', wChosenScooter:'Vald rutt: mopedprofil.', wSafe:'Säkrast är valt: rutten med minst sträcka på snabba vägar.', legendRej:'avvisad rutt', wTech:'Tekniskt', wSrc:'Källa för gröna vägar', legendForbid:'märkt motorväg/motortrafikled', legendForbidMoped:'förbjuden för moped', ferryWarn:'Rutten innehåller {n} färja/färjor, kontrollera tider och att fordonet får åka med.', segSafe:'Cykelbana och lugna vägar (≤50)', segCalm:'Lugna vägar (≤50)', segMid:'60–70-vägar', segHigh:'80-vägar och snabbare', segUnk:'Okänd hastighet', bSafe:'Lugn', bMid:'Blandad', bHigh:'Mycket snabba vägar', optSafe:'Säkrast', optFast:'Snabbast', optSame:'Ingen säkrare väg hittades', optNoCmp:'Vägtyperna gick inte att jämföra', lessHigh:'{d} mindre 80-väg', cycleKm:'varav {d} cykelbana', warnBike:'Rutten använder cykelbanor där moped klass II får köra. Skylten ”ej moped” gäller alltid, och kartdata kan vara ofullständig.',
       calc:'Beräkna rutt', calcing:'Beräknar', calcPos:'Hämtar position', calcRoutes:'Söker vägar', calcCheck:'Kontrollerar motorvägar', calcSafety:'Väger säkerhet', resAria:'Rutt och restid', back:'Tillbaka',
       dist:'Sträcka', arrival:'Ankomst', startNav:'Starta navigering', attr:'Rutt: Valhalla via Stadia Maps · Kartdata', navAria:'Navigering',
       end:'Avsluta', ajaText:'Över 30 km/h är inte tillåtet. Kan bli tråkiga påföljder samt registreringsbesiktning.', ajaSign:'Skylt: högst {v} km/h', ajaOk:'Okej, 30 km/h', ajaKeep:'Det är inte en A-traktor', themeLbl:'Fordon och tema', pBil:'Mopedbil', hBil:'Tema: grafit och lila. Max 45 km/h, motorväg och motortrafikled undviks. Får inte köra på cykelbana.', bTitle:'Sakta i backarna!', bText:'Över 45 km/h? En mopedbil är begränsad till 45 km/h. Går den fortare räknas den inte längre som mopedbil.', bOk:'Okej, 45 km/h', bKeep:'Det är ingen mopedbil', speedHelpB:'Används för ruttval, restid och ankomsttid under navigeringen. Mopedbil: 45 km/h.', pMoped1:'Moped klass I', hMoped1:'Tema: neon och kolfiber. Max 45 km/h, motorväg och motortrafikled undviks. Får inte köra på cykelbana.', m1Title:'Full gas – men inte mer!', m1Text:'Över 45 km/h? Då är det ingen moped klass I längre utan en motorcykel, med krav på mc-körkort.', m1Ok:'Okej, 45 km/h', m1Keep:'Det är en lätt motorcykel', speedHelpM1:'Används för ruttval, restid och ankomsttid under navigeringen. Moped klass I: 45 km/h.', wxHd:'Väder längs vägen', wxNow:'just nu', wxIce:'Halkrisk', wxGust:'Kraftig byvind {v} m/s', wxFog:'Dimma, dålig sikt', wxThunder:'Åska', wxDark:'Mörkt vid ankomst', wxHeavy:'Kraftigt regn', wxSnow:'Snö', wxCalm:'Inga varningar längs vägen.', wxSoonRain:'Regn om ca {m} min', wxSoonSnow:'Snöfall om ca {m} min', wxSoonIce:'Halkrisk längre fram, sänk farten', wxSoonGust:'Kraftiga vindbyar längre fram', wxSoonFog:'Dimma längre fram, tänd belysningen', wxDusk:'Det börjar skymma, tänd belysningen', wxStart:'Avresa', pEpa:'EPA/A-traktor', pMoped:'Moped klass II', hEpa:'Tema: midnattssvart. Max 30 km/h, motorväg och motortrafikled undviks.', hMoped:'Tema: retrosolnedgång. Max 30 km/h, kör på cykelbana där det är tillåtet.', ksTitle:'Hoppsan!', ksText:'Över 30 km/h? Är det en moped eller en motorcykel?', ksOk:'Moped, 30 km/h', ksKeep:'Motorcykel', speedHelpKs:'Används för ruttval, restid och ankomsttid under navigeringen. Moped klass II: 30 km/h.',
@@ -1034,7 +1034,7 @@ h1{font-family:inherit}
     },
     en: {
       planAria:'Plan trip', where:'Where to?', settings:'Settings', speedAria:'Change vehicle and max speed under Me', kmhMax:'km/h max',
-      suggAria:'Suggestions', clear:'Clear', recentHd:'Recent', resultsHd:'Suggestions', noHits:'No matches. Try a street address or a town name.', searching:'Searching…', typeMore:'Type at least three characters to search.', from:'From', to:'To', addrPh:'Address or place', myPos:'My location', safetyHd:'Road types along the route', whyHd:'Why this route?', wOk:'The route follows the road a car would take and was checked against motorways and expressways in OpenStreetMap. No such roads on the route. Travel time is calculated at your vehicle’s max speed.', wOkMoped:'The route follows the road a car would take and was checked against motorways, expressways and roads closed to mopeds in OpenStreetMap. No such roads on the route. Travel time is calculated at your vehicle’s max speed.', wRejMoped:'The fastest car-profile road ({t}, {d}) runs {m} on a road closed to mopeds in OpenStreetMap{n}, and was rejected. It is shown dashed on the map, the forbidden part in red.', wRejHintMoped:'If mopeds are allowed there in reality, the road is mis-tagged in OpenStreetMap and can be fixed there.', wOkSlower:'The car route ({t}) was legal but not used.', wRej:'The fastest car-profile road ({t}, {d}) runs {m} on a road tagged as motorway or expressway in OpenStreetMap{n}, and was rejected. It is shown dashed on the map, the forbidden part in red.', wRejHint:'If that road has no green signs in reality, it is mis-tagged in OpenStreetMap and can be fixed there.', wRerouted:'A legal car-profile variant was found ({t}).', wSlow:'Checking the faster route took too long, so the moped profile was used. It is always legal but avoids all larger roads.', wFailed:'The OpenStreetMap check could not be done right now, so the moped profile was used. It avoids all larger roads.', wNoRoute:'No car-profile route was found, so the moped profile was used.', wBike:'Class II mopeds are routed with a bicycle profile, where cycle paths are allowed.', wChosenAuto:'Chosen route: car profile, checked.', wChosenScooter:'Chosen route: moped profile.', wSafe:'Safest is selected: the route with the least distance on fast roads.', legendRej:'rejected route', wTech:'Technical', wSrc:'Source for green roads', legendForbid:'tagged motorway/expressway', legendForbidMoped:'closed to mopeds', ferryWarn:'The route includes {n} ferry crossing(s); check times and that your vehicle is allowed on board.', tooLong:'The route is too long for road type analysis.', segSafe:'Cycle paths and calm roads (≤50)', segCalm:'Calm roads (≤50)', segMid:'60–70 roads', segHigh:'80 roads and faster', segUnk:'Unknown speed', bSafe:'Calm', bMid:'Mixed', bHigh:'Very fast roads', optSafe:'Safest', optFast:'Fastest', optSame:'No safer route found', lessHigh:'{d} less on 80 roads', cycleKm:'of which {d} cycle path', warnBike:'The route uses cycle paths where class II mopeds are allowed. A “no mopeds” sign always applies, and map data can be incomplete.',
+      suggAria:'Suggestions', clear:'Clear', recentHd:'Recent', resultsHd:'Suggestions', noHits:'No matches. Try a street address or a town name.', searching:'Searching…', typeMore:'Type at least three characters to search.', from:'From', to:'To', addrPh:'Address or place', myPos:'My location', safetyHd:'Road types along the route', whyHd:'Why this route?', wOk:'The route follows the road a car would take and was checked against motorways and expressways in OpenStreetMap. No such roads on the route. Travel time is calculated at your vehicle’s max speed.', wOkMoped:'The route follows the road a car would take and was checked against motorways, expressways and roads closed to mopeds in OpenStreetMap. No such roads on the route. Travel time is calculated at your vehicle’s max speed.', wRejMoped:'The fastest car-profile road ({t}, {d}) runs {m} on a road closed to mopeds in OpenStreetMap{n}, and was rejected. It is shown dashed on the map, the forbidden part in red.', wRejHintMoped:'If mopeds are allowed there in reality, the road is mis-tagged in OpenStreetMap and can be fixed there.', wOkSlower:'The car route ({t}) was legal but not used.', wRej:'The fastest car-profile road ({t}, {d}) runs {m} on a road tagged as motorway or expressway in OpenStreetMap{n}, and was rejected. It is shown dashed on the map, the forbidden part in red.', wRejHint:'If that road has no green signs in reality, it is mis-tagged in OpenStreetMap and can be fixed there.', wRerouted:'A legal car-profile variant was found ({t}).', wSlow:'Checking the faster route took too long, so the moped profile was used. It is always legal but avoids all larger roads.', wFailed:'The OpenStreetMap check could not be done right now, so the moped profile was used. It avoids all larger roads.', wNoRoute:'No car-profile route was found, so the moped profile was used.', wBike:'Class II mopeds are routed with a bicycle profile, where cycle paths are allowed.', wChosenAuto:'Chosen route: car profile, checked.', wChosenScooter:'Chosen route: moped profile.', wSafe:'Safest is selected: the route with the least distance on fast roads.', legendRej:'rejected route', wTech:'Technical', wSrc:'Source for green roads', legendForbid:'tagged motorway/expressway', legendForbidMoped:'closed to mopeds', ferryWarn:'The route includes {n} ferry crossing(s); check times and that your vehicle is allowed on board.', segSafe:'Cycle paths and calm roads (≤50)', segCalm:'Calm roads (≤50)', segMid:'60–70 roads', segHigh:'80 roads and faster', segUnk:'Unknown speed', bSafe:'Calm', bMid:'Mixed', bHigh:'Very fast roads', optSafe:'Safest', optFast:'Fastest', optSame:'No safer route found', optNoCmp:'Road types could not be compared', lessHigh:'{d} less on 80 roads', cycleKm:'of which {d} cycle path', warnBike:'The route uses cycle paths where class II mopeds are allowed. A “no mopeds” sign always applies, and map data can be incomplete.',
       calc:'Calculate route', calcing:'Calculating', calcPos:'Getting your location', calcRoutes:'Finding roads', calcCheck:'Checking motorways', calcSafety:'Weighing safety', resAria:'Route and travel time', back:'Back',
       dist:'Distance', arrival:'Arrival', startNav:'Start navigation', attr:'Route: Valhalla via Stadia Maps · Map data', navAria:'Navigation',
       end:'End', ajaText:'Over 30 km/h is not allowed. Could mean nasty penalties and a re-registration inspection.', ajaSign:'Sign: max {v} km/h', ajaOk:'Okay, 30 km/h', ajaKeep:'It’s not an A-tractor', themeLbl:'Vehicle and theme', pBil:'Moped car', hBil:'Theme: graphite and purple. Max 45 km/h, motorways and expressways avoided. Not allowed on cycle paths.', bTitle:'Easy, speedster!', bText:'Over 45 km/h? A moped car is limited to 45 km/h. Any faster and it no longer counts as a moped car.', bOk:'Okay, 45 km/h', bKeep:'It’s not a moped car', speedHelpB:'Used for route choice, travel time and arrival time during navigation. Moped car: 45 km/h.', pMoped1:'Class I moped', hMoped1:'Theme: neon and carbon. Max 45 km/h, motorways and expressways avoided. Not allowed on cycle paths.', m1Title:'Full throttle – but no more!', m1Text:'Over 45 km/h? Then it’s no longer a class I moped but a motorcycle, which needs a motorcycle licence.', m1Ok:'Okay, 45 km/h', m1Keep:'It’s a light motorcycle', speedHelpM1:'Used for route choice, travel time and arrival time during navigation. Class I moped: 45 km/h.', wxHd:'Weather along the way', wxNow:'right now', wxIce:'Risk of ice', wxGust:'Strong gusts {v} m/s', wxFog:'Fog, poor visibility', wxThunder:'Thunder', wxDark:'Dark on arrival', wxHeavy:'Heavy rain', wxSnow:'Snow', wxCalm:'No warnings along the way.', wxSoonRain:'Rain in about {m} min', wxSoonSnow:'Snow in about {m} min', wxSoonIce:'Risk of ice ahead, slow down', wxSoonGust:'Strong gusts ahead', wxSoonFog:'Fog ahead, switch on your lights', wxDusk:'It’s getting dark, switch on your lights', wxStart:'Depart', pEpa:'EPA/A-tractor', pMoped:'Class II moped', hEpa:'Theme: midnight black. Max 30 km/h, motorways and expressways avoided.', hMoped:'Theme: retro sunset. Max 30 km/h, uses cycle paths where allowed.', ksTitle:'Whoa there!', ksText:'Over 30 km/h? Is this a moped or a motorcycle?', ksOk:'Moped, 30 km/h', ksKeep:'Motorcycle', speedHelpKs:'Used for route choice, travel time and arrival time during navigation. Class II moped: 30 km/h.',
@@ -1804,73 +1804,94 @@ h1{font-family:inherit}
   }
 
   // ---------- Säkerhetsanalys ----------
+  // Vägarnas fart kommer från bilprofilen: Stadia räknar bilens tid på varje sträcka från hastighetsgränsen
+  // och vägtypen i OpenStreetMap. Bilrutterna har den redan, så de kostar inga fler anrop. En moped- eller
+  // cykelrutt körs om med bilprofilen genom punkter längs rutten och räknas bara om bilen följer samma vägar.
+  // (Stadias vägdata per sträcka, trace_attributes, ingår inte i gratisplanen.)
   const RISK_COLOR = { safe: '#3ecf8e', mid: '#ffc940', high: '#ff5a4f', unk: '#8a93a8' };
-  function riskOf(e) {
-    const use = e.use || '', rc = e.road_class || '';
-    const lim = typeof e.speed_limit === 'number' && e.speed_limit > 0 ? e.speed_limit : null;
-    if (/cycleway|footway|path|pedestrian|living_street|track|steps/.test(use)) return 'safe';
-    if (lim != null) return lim <= 50 ? 'safe' : lim <= 70 ? 'mid' : 'high';
-    const v = typeof e.speed === 'number' ? e.speed : null;
-    if (/motorway|trunk|primary/.test(rc)) return 'high';
-    if (/residential|service/.test(rc)) return 'safe';
-    if (v != null) return v <= 50 ? 'safe' : v <= 72 ? 'mid' : 'high';
-    if (/secondary/.test(rc)) return 'high';
-    if (/tertiary|unclassified/.test(rc)) return 'mid';
-    return 'unk';
-  }
-  // Stadia analyserar högst ett par hundra km per anrop → långa rutter delas upp i bitar
-  const CHUNK_M = 150000, MAX_CHUNKS = 8;
-  function chunkPath(pts) {
-    const out = []; let cur = [pts[0]], acc = 0;
-    for (let i = 1; i < pts.length; i++) {
-      acc += hav(pts[i - 1], pts[i]); cur.push(pts[i]);
-      if (acc >= CHUNK_M && i < pts.length - 1) { out.push(cur); cur = [pts[i]]; acc = 0; }
-    }
-    if (cur.length > 1) out.push(cur);
-    return out;
-  }
-  async function traceOne(body) {
-    const { res, data } = await stadiaPost('trace_attributes/v1', {
-      ...body, costing: useBikePaths() ? 'bicycle' : 'motor_scooter', shape_match: 'walk_or_snap', units: 'kilometers',
-      filters: { attributes: ['edge.length', 'edge.speed_limit', 'edge.speed', 'edge.road_class', 'edge.use', 'edge.begin_shape_index', 'edge.end_shape_index', 'shape'], action: 'include' }
-    });
-    if (!res.ok || !Array.isArray(data.edges) || !data.edges.length) throw 0;
-    return data;
-  }
-  async function analyse(trip) {
-    const shape = (trip.legs || []).map(l => l.shape).filter(Boolean);
-    const out = { safe: 0, mid: 0, high: 0, unk: 0, cycle: 0, ferry: 0, segs: null, ok: false };
-    try {
-      const pts = shape.flatMap(sh => decode(sh));
-      const totKm = (trip.summary && trip.summary.length) || 0;
-      let parts;
-      if (totKm * 1000 <= CHUNK_M && shape.length === 1) parts = [{ body: { encoded_polyline: shape[0] }, pts }];
-      else {
-        const ch = chunkPath(pts);
-        if (ch.length > MAX_CHUNKS) throw 0;            // för lång resa – analysen blir okänd
-        parts = ch.map(c => ({ body: { shape: c.map(p => ({ lat: p.lat, lon: p.lng })) }, pts: c }));
-      }
-      const results = await Promise.all(parts.map(p => traceOne(p.body)));
-      const segs = [];
-      results.forEach((data, pi) => {
-        const mshape = data.shape ? decode(data.shape) : parts[pi].pts;
-        data.edges.forEach(e => {
-          const r = /ferry/.test(e.use || '') ? 'unk' : riskOf(e), km = e.length || 0;
-          out[r] += km; if (/cycleway/.test(e.use || '')) out.cycle += km; if (/ferry/.test(e.use || '')) out.ferry += km;
-          const a = e.begin_shape_index, z = e.end_shape_index;
-          if (a != null && z != null && z > a) {
-            const last = segs[segs.length - 1];
-            const coords = mshape.slice(a, z + 1).map(p => [p.lng, p.lat]);
-            if (last && last.r === r) last.c.push(...coords.slice(1)); else segs.push({ r, c: coords });
-          }
-        });
+  const riskOfSpeed = kmh => kmh <= 50 ? 'safe' : kmh <= 72 ? 'mid' : 'high';
+  const noAnalysis = () => ({ safe: 0, mid: 0, high: 0, unk: 0, cycle: 0, ferry: 0, segs: null, ok: false });
+  // Vägtyper för en rutt räknad med bilprofil: fart = sträcka / bilens tid, för varje manöver
+  function rateCarTrip(trip) {
+    const out = { ...noAnalysis(), segs: [] };
+    (trip.legs || []).forEach(l => {
+      const pts = decode(l.shape || ''), mans = l.maneuvers || [];
+      mans.forEach((m, i) => {
+        const km = m.length || 0, s = m.carTime != null ? m.carTime : m.time;
+        if (km <= 0) return;
+        const ferry = m.type === 28 || m.travel_type === 'ferry';
+        const r = ferry || !(s > 0) ? 'unk' : riskOfSpeed(km / (s / 3600));
+        out[r] += km; if (ferry) out.ferry += km;
+        const a = m.begin_shape_index || 0, z = m.end_shape_index != null ? m.end_shape_index : i + 1 < mans.length ? mans[i + 1].begin_shape_index : pts.length - 1;
+        const c = pts.slice(a, z + 1).map(p => [p.lng, p.lat]), last = out.segs[out.segs.length - 1];
+        if (c.length > 1) { if (last && last.r === r) last.c.push(...c.slice(1)); else out.segs.push({ r, c }); }
       });
-      // Ett tomt eller ofullständigt svar räknas som okänt, aldrig som säkert
-      const covered = out.safe + out.mid + out.high + out.unk;
-      if (totKm > 0 && covered < totKm * 0.6) throw 0;
-      out.segs = segs; out.ok = true;
-    } catch { out.ok = false; /* analys är ett tillägg – rutten fungerar ändå */ }
+    });
+    out.ok = out.safe + out.mid + out.high > 0;
     return out;
+  }
+  // Hur stor del av rutten a som ligger inom tol meter från rutten b (0–1)
+  function overlap(a, b, tol = 30) {
+    if (a.length < 2 || b.length < 2) return 0;
+    const kx = Math.cos(a[0].lat * Math.PI / 180) * 111320, ky = 110540, cell = 0.002;
+    const grid = new Map(), add = (k, i) => { if (!grid.has(k)) grid.set(k, []); grid.get(k).push(i); };
+    for (let i = 0; i < b.length - 1; i++) {
+      const p = b[i], q = b[i + 1];
+      for (let ci = Math.floor(Math.min(p.lat, q.lat) / cell); ci <= Math.floor(Math.max(p.lat, q.lat) / cell); ci++)
+        for (let cj = Math.floor(Math.min(p.lng, q.lng) / cell); cj <= Math.floor(Math.max(p.lng, q.lng) / cell); cj++) add(ci + ':' + cj, i);
+    }
+    const near = m => {
+      const ci = Math.floor(m.lat / cell), cj = Math.floor(m.lng / cell);
+      for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) for (const i of grid.get((ci + di) + ':' + (cj + dj)) || []) {
+        const p = b[i], q = b[i + 1];
+        const ax = (p.lng - m.lng) * kx, ay = (p.lat - m.lat) * ky, dx = (q.lng - p.lng) * kx, dy = (q.lat - p.lat) * ky, L2 = dx * dx + dy * dy || 1;
+        const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L2));
+        if (Math.hypot(ax + t * dx, ay + t * dy) <= tol) return true;
+      }
+      return false;
+    };
+    let tot = 0, hit = 0;
+    for (let k = 0; k < a.length - 1; k++) {
+      const p = a[k], q = a[k + 1], seg = Math.hypot((q.lng - p.lng) * kx, (q.lat - p.lat) * ky);
+      if (seg < 0.5) continue;
+      // långa raka bitar provas på flera ställen
+      const n = Math.max(1, Math.ceil(seg / 50));
+      for (let j = 0; j < n; j++) {
+        const f = (j + 0.5) / n; tot += seg / n;
+        if (near({ lat: p.lat + (q.lat - p.lat) * f, lng: p.lng + (q.lng - p.lng) * f })) hit += seg / n;
+      }
+    }
+    return tot ? hit / tot : 0;
+  }
+  // Samma väg med bilprofil: en punkt ungefär var 700:e meter (högst 30), med färdriktningen,
+  // så att bilen inte tar en annan väg emellan
+  const PROBE_MAX = 30;
+  async function rateByCar(trip, path) {
+    const L = (trip.summary && trip.summary.length) || 0;
+    if (path.length < 2 || L <= 0) return noAnalysis();
+    const dist = [0];
+    for (let i = 1; i < path.length; i++) dist.push(dist[i - 1] + hav(path[i - 1], path[i]));
+    const total = dist[dist.length - 1], n = Math.min(PROBE_MAX, Math.max(1, Math.round(total / 700)));
+    const via = [];
+    for (let j = 1, i = 1; j <= n; j++) {
+      const at = total * j / (n + 1);
+      while (i < path.length - 1 && dist[i] < at) i++;
+      const p = path[i - 1], q = path[i];
+      if (hav(p, q) < 1) continue;
+      via.push({ lat: (p.lat + q.lat) / 2, lon: (p.lng + q.lng) / 2, type: 'through', heading: Math.round(bearing(p, q)), heading_tolerance: 45 });
+    }
+    const body = autoBody(path[0], path[path.length - 1], null, 0);
+    body.locations = [body.locations[0], ...via, body.locations[1]];
+    const { res, data } = await stadiaPost('route/v1', body);
+    if (!res.ok || !data.trip) return noAnalysis();
+    const car = data.trip, carPath = (car.legs || []).flatMap(l => decode(l.shape || ''));
+    // bilen ska följa samma vägar: nästan lika lång och nästan hela rutten inom 30 m
+    if (Math.abs(car.summary.length - L) > L * 0.08 || overlap(path, carPath) < 0.9) return noAnalysis();
+    return rateCarTrip(car);
+  }
+  async function analyse(trip, path) {
+    try { return trip.__profile === 'auto' ? rateCarTrip(trip) : await rateByCar(trip, path); }
+    catch { return noAnalysis(); /* analys är ett tillägg – rutten fungerar ändå */ }
   }
   const ferries = trip => (trip.legs || []).flatMap(l => l.maneuvers || []).filter(m => m.type === 28).length;
   const score = a => a.high * 3 + a.mid;  // lägre är säkrare
@@ -1885,24 +1906,37 @@ h1{font-family:inherit}
     // Släng orimliga omvägar innan något analyseras
     const sane = uniq.filter(t => t.summary.time <= tMin * MAX_TIME && t.summary.length <= lMin * MAX_LEN);
     // Snabbast: vägen en bil skulle ta (utan gröna vägar). Mopedprofilen bara om den inte finns.
+    // Bilrutterna har vägarnas fart redan. Av moped- och cykelrutterna körs högst två om med bilprofil
+    // (ett anrop var): den snabbaste om det inte finns någon bilrutt, och den säkra profilens rutt.
     const autos = sane.filter(t => t.__profile === 'auto');
-    const quick = [...(autos.length ? autos : sane)].sort((x, y) => x.summary.time - y.summary.time)[0];
-    // Jämförs med upp till tre andra, rutten från den säkra profilen först
-    const others = sane.filter(t => t !== quick).sort((x, y) => (y.__safe ? 1 : 0) - (x.__safe ? 1 : 0));
-    const pool = [quick, ...others.slice(0, 3)];
+    const rest = sane.filter(t => t.__profile !== 'auto').sort((x, y) => x.summary.time - y.summary.time);
+    const quick = autos.length ? null : rest[0];
+    const paths = new Map(sane.map(t => [t, (t.legs || []).flatMap(l => decode(l.shape || ''))]));
+    const probe = [];
+    for (const t of [...(quick ? [quick] : []), ...rest.filter(t => t !== quick && t.__safe), ...rest.filter(t => t !== quick && !t.__safe)]) {
+      if (probe.length >= 2) break;
+      // nästan samma väg som en som redan körs om: ett anrop sparas
+      if (probe.some(p => Math.abs(p.summary.length - t.summary.length) < t.summary.length * 0.03 && overlap(paths.get(t), paths.get(p)) > 0.95)) continue;
+      probe.push(t);
+    }
     step('calcSafety');
-    const cands = await Promise.all(pool.map(async trip => ({ trip, path: (trip.legs || []).flatMap(l => decode(l.shape || '')), an: await analyse(trip), ferries: ferries(trip) })));
+    const cands = await Promise.all([...autos, ...probe].map(async trip => {
+      const path = paths.get(trip);
+      return { trip, path, an: await analyse(trip, path), ferries: ferries(trip) };
+    }));
     const byTime = [...cands].sort((x, y) => x.trip.summary.time - y.trip.summary.time);
     const autoC = cands.filter(c => c.trip.__profile === 'auto').sort((x, y) => x.trip.summary.time - y.trip.summary.time);
     const fastest = autoC[0] || byTime[0];
     const analysed = cands.filter(c => c.an.ok);
+    // compared: vägtyperna gick att jämföra, eller det finns bara en väg. Annars vet appen inte om det finns en säkrare.
+    const compared = fastest.an.ok && (analysed.length > 1 || sane.length === 1);
     let safest = fastest;
-    if (fastest.an.ok && analysed.length > 1) {
+    if (compared) {
       safest = [...analysed].sort((x, y) => score(x.an) - score(y.an) || x.trip.summary.time - y.trip.summary.time)[0];
       // Inget att vinna: ingen mätbar skillnad, eller fler färjor än den snabbaste
       if (safest !== fastest && (score(safest.an) >= score(fastest.an) - 0.2 || safest.ferries > fastest.ferries)) safest = fastest;
     }
-    return { fastest, safest, diag: lastDiag };
+    return { fastest, safest, compared, diag: lastDiag };
   }
   // God mode: en enda bilväg, inga alternativ att jämföra
   async function planGod(a, b) {
@@ -1946,7 +1980,7 @@ h1{font-family:inherit}
       b.setAttribute('aria-pressed', String(c === r.chosen && !(same && safe)));
       b.innerHTML = '<span class="o1"></span><span class="o2"></span><span class="o3"></span>';
       b.querySelector('.o1').textContent = title; b.querySelector('.o2').textContent = fmtTime(tripTime(c.trip));
-      b.querySelector('.o3').textContent = same && safe ? T('optSame') : extra(c);
+      b.querySelector('.o3').textContent = same && safe ? T(r.compared ? 'optSame' : 'optNoCmp') : extra(c);
       if (same && safe) b.disabled = true;
       else b.onclick = () => { store.set('safeMode', safe); selectRoute(c); };   // valet gäller nästa rutt också
       return b;
@@ -1962,7 +1996,7 @@ h1{font-family:inherit}
     try {
       const plan = car ? await planGod(r.a, r.b) : await planRoutes(r.a, r.b);
       r.to.car = car; r.god = car;
-      Object.assign(r, { fastest: plan.fastest, safest: plan.safest, diag: plan.diag });
+      Object.assign(r, { fastest: plan.fastest, safest: plan.safest, compared: plan.compared, diag: plan.diag });
       selectRoute(!car && store.get('safeMode', false) ? plan.safest : plan.fastest);
     } catch (e) {
       box.checked = !car;
@@ -2009,10 +2043,9 @@ h1{font-family:inherit}
     $('rDist').textContent = fmtDist((sum.length || 0) * 1000);
     $('rCar').textContent = new Date(Date.now() + time * 1000).toLocaleTimeString(LOC(), { hour: '2-digit', minute: '2-digit' });
     renderLegal(r);
-    // Rutan med varning bara för det som raden ovanför inte säger: färjor och för lång för analys
+    // Rutan med varning bara för det som raden ovanför inte säger: färjor
     const nf = ferries(t);
-    const extra = [nf ? T('ferryWarn', { n: nf }) : '',
-      !r.god && r.chosen && !r.chosen.an.ok && (sum.length || 0) > CHUNK_M * MAX_CHUNKS / 1000 ? T('tooLong') : ''].filter(Boolean).join(' ');
+    const extra = nf ? T('ferryWarn', { n: nf }) : '';
     $('rWarn').hidden = !extra; $('rWarnText').textContent = extra;
   }
   // Vad rutten bygger på. "Kontrollerad" står bara när bilvägen faktiskt kontrollerades mot OpenStreetMap
@@ -3374,7 +3407,7 @@ h1{font-family:inherit}
       const plan = god ? await planGod(a, b) : await planRoutes(a, b);
       if (calc !== my) return;   // avbruten: resultatet visas inte
       const chosen = store.get('safeMode', false) ? plan.safest : plan.fastest;   // senast valda alternativ
-      lastRoute = { trip: chosen.trip, path: chosen.path, a, b, from, to, fastest: plan.fastest, safest: plan.safest, chosen, diag: plan.diag, god, godMeet,
+      lastRoute = { trip: chosen.trip, path: chosen.path, a, b, from, to, fastest: plan.fastest, safest: plan.safest, compared: plan.compared, chosen, diag: plan.diag, god, godMeet,
         fromLabel: from.coords ? T('myPos') : (from.short || fromTxt), toLabel: to.short || toTxt };
       if (!to.rider && !to.pin && !to.meet) addRecent({ placeId: to.placeId, loc: to.loc, label: to.label || toTxt, short: to.short || to.label || toTxt });
       $('v-plan').classList.remove('on'); $('v-res').classList.add('on'); window.scrollTo(0, 0);
